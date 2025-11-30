@@ -1,0 +1,19 @@
+# Seuls l'outil, ses sources, ses essais et leurs textes sont publiés : tout le reste du dossier en est exclu.
+/*
+!/.gitignore
+!/README.md
+!/LICENSE
+!/NOTICE
+!/CHANGELOG.md
+!/construire.ps1
+!/Lancer Comparateur Excel.vbs
+!/installer-raccourci.ps1
+!/icone.ico
+!/source/
+!/essais/
+
+# Sorties de construction et maquette de travail
+/source/node_modules/
+/source/dist/
+/source/dist-banc/
+/source/src/maquette-filtres/
