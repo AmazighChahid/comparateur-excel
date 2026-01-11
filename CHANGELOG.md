@@ -2,9 +2,9 @@
 
 Versions du Comparateur Excel, de la plus récente à la plus ancienne. Ce fichier est aussi celui que montre « À propos du Comparateur Excel », dans le menu Aide.
 
-## En cours
+## 1.0.1 — 11/01/2026
 
-- Présentation : prérequis et lancement
+- Correction de la comparaison des dates et des nombres écrits en texte.
 
 ## 1.0.0 — 07/12/2025
 

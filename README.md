@@ -6,4 +6,4 @@ Le journal des versions est dans [CHANGELOG.md](CHANGELOG.md).
 
 ## Licence
 
-Apache 2.0 — © 2025 ABII (Artificial and Business Intelligence Industry), SAS. Auteur : Jonathan Benabdallah. Voir [LICENSE](LICENSE) et [NOTICE](NOTICE).
+Apache 2.0 — © 2025-2026 ABII (Artificial and Business Intelligence Industry), SAS. Auteur : Jonathan Benabdallah. Voir [LICENSE](LICENSE) et [NOTICE](NOTICE).
