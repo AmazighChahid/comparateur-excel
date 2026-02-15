@@ -2,9 +2,10 @@
 
 Versions du Comparateur Excel, de la plus récente à la plus ancienne. Ce fichier est aussi celui que montre « À propos du Comparateur Excel », dans le menu Aide.
 
-## En cours
+## 1.1.0 — 15/02/2026
 
-- Commentaires des écarts
+- Chaque écart peut recevoir un commentaire. Les commentaires sont gardés dans un fichier « .revue.json » à côté du classeur et repris à la réouverture.
+- Les écarts justifiés peuvent être exportés en compte rendu au format Markdown.
 
 ## 1.0.1 — 11/01/2026
 
