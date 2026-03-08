@@ -2,6 +2,10 @@
 
 Versions du Comparateur Excel, de la plus récente à la plus ancienne. Ce fichier est aussi celui que montre « À propos du Comparateur Excel », dans le menu Aide.
 
+## En cours
+
+- Comparaison de plusieurs versions
+
 ## 1.1.0 — 15/02/2026
 
 - Chaque écart peut recevoir un commentaire. Les commentaires sont gardés dans un fichier « .revue.json » à côté du classeur et repris à la réouverture.
