@@ -2,9 +2,10 @@
 
 Versions du Comparateur Excel, de la plus récente à la plus ancienne. Ce fichier est aussi celui que montre « À propos du Comparateur Excel », dans le menu Aide.
 
-## En cours
+## 1.2.0 — 29/03/2026
 
-- Comparaison de plusieurs versions
+- Plusieurs versions peuvent être comparées à la même référence. L’historique d’une cellule donne sa valeur dans chaque version.
+- Un seuil de matérialité, en valeur et en pourcentage, écarte les écarts non significatifs.
 
 ## 1.1.0 — 15/02/2026
 
