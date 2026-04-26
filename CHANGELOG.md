@@ -2,6 +2,10 @@
 
 Versions du Comparateur Excel, de la plus récente à la plus ancienne. Ce fichier est aussi celui que montre « À propos du Comparateur Excel », dans le menu Aide.
 
+## 1.2.1 — 26/04/2026
+
+- Correction de la lecture des tableaux précédés de lignes de titre et des cellules fusionnées.
+
 ## 1.2.0 — 29/03/2026
 
 - Plusieurs versions peuvent être comparées à la même référence. L’historique d’une cellule donne sa valeur dans chaque version.
