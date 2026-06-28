@@ -2,6 +2,10 @@
 
 Versions du Comparateur Excel, de la plus récente à la plus ancienne. Ce fichier est aussi celui que montre « À propos du Comparateur Excel », dans le menu Aide.
 
+## En cours
+
+- Mode présentation
+
 ## 1.3.0 — 07/06/2026
 
 - La vue fidèle affiche le tableau tel qu’Excel le montre : polices, fonds, bordures, formats et mises en forme conditionnelles. Les volets figés et les groupes du classeur sont repris.
