@@ -2,9 +2,10 @@
 
 Versions du Comparateur Excel, de la plus récente à la plus ancienne. Ce fichier est aussi celui que montre « À propos du Comparateur Excel », dans le menu Aide.
 
-## En cours
+## 1.4.0 — 19/07/2026
 
-- Mode présentation
+- Un mode présentation déroule les écarts un par un, en plein écran, avec leur commentaire en grand.
+- Les écarts et leurs commentaires peuvent être exportés dans un classeur à part.
 
 ## 1.3.0 — 07/06/2026
 
