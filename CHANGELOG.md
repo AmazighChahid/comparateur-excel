@@ -2,6 +2,10 @@
 
 Versions du Comparateur Excel, de la plus récente à la plus ancienne. Ce fichier est aussi celui que montre « À propos du Comparateur Excel », dans le menu Aide.
 
+## 1.4.1 — 30/08/2026
+
+- Amélioration des performances de lecture et de comparaison sur les tableaux de plusieurs milliers de lignes.
+
 ## 1.4.0 — 19/07/2026
 
 - Un mode présentation déroule les écarts un par un, en plein écran, avec leur commentaire en grand.
