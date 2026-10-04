@@ -2,9 +2,9 @@
 
 Versions du Comparateur Excel, de la plus récente à la plus ancienne. Ce fichier est aussi celui que montre « À propos du Comparateur Excel », dans le menu Aide.
 
-## En cours
+## 1.5.0 — 04/10/2026
 
-- Revue écrite dans le classeur
+- La revue s’enregistre dans le classeur principal, dans deux onglets ajoutés sans toucher au reste du classeur. Une copie datée et numérotée du classeur est faite avant chaque écriture.
 
 ## 1.4.1 — 30/08/2026
 
