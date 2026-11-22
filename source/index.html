@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="fr" data-habillage="sombre">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark light" />
+    <title>Comparateur Excel</title>
+    <!-- Icône de la fenêtre et de la barre des tâches, la même que la marque des écrans et le raccourci (icone.ico) ; mise en ligne par vite.config.ts. -->
+    <link rel="icon" type="image/svg+xml" href="/src/icone.svg" />
+    <!-- Habillage et mouvement posés avant le premier affichage, sans éclair : mêmes clés que ui/mouvement.ts (habillage en texte brut, mouvement en JSON par usePreference). -->
+    <script>
+      if (localStorage.getItem("comparateur-excel.habillage") === "clair") document.documentElement.dataset.habillage = "clair";
+      const mouvement = localStorage.getItem("comparateur-excel.mouvement");
+      if (mouvement === '"reduit"' || mouvement === '"complet"') document.documentElement.dataset.mouvement = JSON.parse(mouvement);
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

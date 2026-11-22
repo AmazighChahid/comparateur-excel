@@ -1,0 +1,204 @@
+/* Grille de la revue : outils dans la barre de la coque, fonds de couleur des écarts (vue lisible) ou liseré et coin (vue fidèle), filtres de lignes et légende-filtre, filets des lignes ajoutées et supprimées, mini-carte (Ctrl), réglages de colonne. */
+.gr { display: flex; flex-direction: column; height: 100%; min-height: 0; }
+.gr-tableau { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.gr-tableau > .te { flex: 1; }
+.gr-entree { display: flex; flex-direction: column; height: 100%; min-height: 0; }
+.gr-entree > .gr { flex: 1; }
+
+/* Outils (emplacement « outils » de la coque) : loupe qui se déploie, cartes « Affichage » et « Annoter ». */
+.gr-outils { display: flex; align-items: center; gap: var(--e-1); }
+.gr-recherche { display: inline-flex; align-items: center; }
+.gr-recherche-champ { display: inline-flex; align-items: center; gap: 2px; overflow: hidden; }
+.gr-recherche-champ > :first-child { flex: 1; min-width: 0; }
+.gr-compte { color: var(--encre-3); font-size: var(--texte-s); white-space: nowrap; }
+.gr-carte-outil { padding: var(--e-3); border: 1px solid var(--filet); border-radius: var(--rayon-4); background: var(--surface-3); box-shadow: var(--elevation-3), var(--reflet); font-size: var(--texte-m); }
+.gr-affichage { display: grid; gap: var(--e-3); width: 300px; }
+.gr-affichage-bascules { display: grid; gap: var(--e-2); }
+.gr-affichage-plan { display: grid; gap: var(--e-2); justify-items: start; padding-top: var(--e-3); border-top: 1px solid var(--filet); }
+.gr-affichage-pied { display: flex; align-items: center; justify-content: space-between; gap: var(--e-2); padding-top: var(--e-2); border-top: 1px solid var(--filet); }
+.gr-affichage-pied .gr-lien { margin-left: 0; }
+.gr-groupe { display: inline-flex; align-items: center; gap: var(--e-1); }
+.gr-groupe-titre { margin-right: var(--e-1); color: var(--encre-3); font-size: var(--texte-s); }
+.gr-niveau { min-width: 24px; height: 24px; padding: 0 var(--e-2); border: 1px solid var(--filet-fort); border-radius: var(--rayon-2); background: var(--surface-2); color: var(--encre-2); font-size: var(--texte-s); font-variant-numeric: tabular-nums; transition: background var(--duree-instant) var(--courbe-entree), border-color var(--duree-instant) var(--courbe-entree); }
+.gr-niveau:hover { background: var(--survol); border-color: var(--accent-trait); }
+.gr-niveau:active { transform: scale(.97); }
+
+/* Pied (emplacement « pied » de la coque) : statistiques de la sélection, lignes réduites, zoom. */
+.gr-pied { display: flex; align-items: center; gap: var(--e-4); color: var(--encre-2); font-size: var(--texte-s); white-space: nowrap; }
+.gr-pied-stats { display: inline-flex; gap: var(--e-4); }
+.gr-pied-stats .compteur { color: var(--encre); font-weight: var(--graisse-moyenne); }
+.gr-pied-lignes { color: var(--encre-3); }
+.gr-pied-avertissement { display: inline-flex; align-items: center; gap: 2px; padding: 0 var(--e-1); border: 0; border-radius: var(--rayon-2); background: none; color: var(--avertissement); }
+.gr-pied-avertissement:hover { background: var(--survol); }
+
+/* Marques de cellule. Vue lisible : fond franc au ton de la lecture (vert, rouge, ambre ; atténué sous le seuil), texte à son encre. Vue fidèle : liseré épais et coin plein, les fonds d'Excel restent. Flèche de tendance sur la cellule survolée, active ou visée ; point d'un commentaire, coche s'il est justifié. */
+.te-c.gr-ecart, .gr-marque { --gr-ton: var(--avertissement); --gr-fond: var(--ecart-neutre-fond); }
+.gr-ecart.favorable, .gr-marque.favorable, .gr-pastille-couleur.favorable { --gr-ton: var(--favorable); --gr-fond: var(--ecart-favorable-fond); }
+.gr-ecart.defavorable, .gr-marque.defavorable, .gr-pastille-couleur.defavorable { --gr-ton: var(--defavorable); --gr-fond: var(--ecart-defavorable-fond); }
+.gr-pastille-couleur.neutre { --gr-ton: var(--avertissement); --gr-fond: var(--ecart-neutre-fond); }
+.gr-pastille-couleur.ajoutee { --gr-ton: var(--ligne-ajoutee-trait); --gr-fond: var(--ecart-ajoutee-fond); }
+.gr-pastille-couleur.supprimee { --gr-ton: var(--ligne-supprimee-trait); --gr-fond: var(--ecart-supprimee-fond); }
+.te[data-vue="lisible"] .te-c.gr-ecart { background: var(--gr-fond); }
+.te[data-vue="lisible"] .te-c.gr-ecart.faible { background: color-mix(in srgb, var(--gr-fond) 40%, var(--te-feuille)); }
+.te[data-vue="fidele"] .te-c.gr-ecart { box-shadow: inset 0 0 0 2px var(--gr-ton); }
+.te[data-vue="fidele"] .te-c.gr-ecart.faible { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--gr-ton) 55%, transparent); }
+.te-c.gr-ignoree .te-t { opacity: .5; }
+/* En-tête d'une colonne ignorée voilé par un calque (pas de :has, coûteux au défilement). */
+.gr-entete.ignoree::before { content: ""; position: absolute; inset: 0; background: var(--te-feuille); opacity: .45; pointer-events: none; }
+.gr-marque { position: absolute; inset: 0; pointer-events: none; color: var(--gr-ton); }
+.gr-coin { display: none; }
+.te[data-vue="fidele"] .gr-coin { position: absolute; top: 0; left: 0; display: block; width: 0; height: 0; border-top: 9px solid var(--gr-ton); border-right: 9px solid transparent; }
+.gr-marque > .icone { position: absolute; top: 1px; left: 3px; display: none; filter: drop-shadow(0 0 1px var(--te-feuille)); }
+.te-c:is(:hover, .te-active, .te-visee) .gr-marque > .icone { display: block; }
+.gr-bulle { position: absolute; top: 3px; right: 3px; width: 6px; height: 6px; border-radius: var(--rayon-plein); background: var(--info); box-shadow: 0 0 0 1px var(--te-feuille); }
+.gr-bulle.justifiee { width: 8px; height: 8px; top: 2px; right: 2px; background: var(--favorable); }
+.gr-bulle.suivie { display: grid; place-items: center; width: 13px; height: 13px; top: 1px; right: 1px; background: var(--info); color: var(--te-feuille); }
+.gr-bulle.suivie.justifiee { background: var(--favorable); }
+
+/* Légende-filtre et filtres de lignes (« Affichage ») ; pastilles des filtres actifs au-dessus du tableau. */
+.gr-affichage-section { display: grid; gap: var(--e-2); padding-bottom: var(--e-3); border-bottom: 1px solid var(--filet); }
+.gr-affichage-section h4 { color: var(--encre-3); font-size: var(--texte-s); font-weight: var(--graisse-moyenne); }
+.gr-filtres-choix { display: grid; grid-template-columns: 1fr 1fr; gap: var(--e-1); }
+.gr-filtre { display: flex; align-items: center; justify-content: space-between; gap: var(--e-2); height: var(--controle-petit); padding: 0 var(--e-2); border: 1px solid var(--filet-fort); border-radius: var(--rayon-2); background: var(--surface-2); color: var(--encre-2); font-size: var(--texte-s); transition: background var(--duree-instant) var(--courbe-entree), border-color var(--duree-instant) var(--courbe-entree); }
+.gr-filtre:hover:not(:disabled) { background: var(--survol); }
+.gr-filtre[aria-pressed="true"] { border-color: var(--accent-trait); background: var(--accent-fond); color: var(--accent); }
+.gr-filtre:disabled { opacity: .5; }
+.gr-legende-filtre { display: grid; gap: 2px; }
+.gr-legende-filtre li { display: flex; align-items: center; justify-content: space-between; gap: var(--e-2); }
+.gr-legende-couleur { display: inline-flex; align-items: center; gap: var(--e-2); padding: 2px var(--e-1); border: 0; border-radius: var(--rayon-2); background: none; color: var(--encre); font-size: var(--texte-s); }
+.gr-legende-couleur:hover:not(:disabled) { background: var(--survol); }
+.gr-legende-couleur[aria-checked="false"] { color: var(--encre-3); }
+.gr-legende-couleur[aria-checked="false"] .gr-pastille-couleur { background: none; }
+.gr-pastille-couleur { display: inline-block; width: 18px; height: 12px; border: 1px solid var(--gr-ton); border-radius: 3px; background: var(--gr-fond); }
+.gr-legende-compte { min-width: 40px; padding: 2px var(--e-2); border: 1px solid transparent; border-radius: var(--rayon-plein); background: none; color: var(--encre-2); font-size: var(--texte-s); text-align: right; }
+.gr-legende-compte:hover:not(:disabled) { border-color: var(--filet-fort); }
+.gr-legende-compte[aria-pressed="true"] { border-color: var(--accent-trait); background: var(--accent-fond); color: var(--accent); }
+.gr-filtres { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e-2); overflow: hidden; padding: var(--e-1) var(--e-3); border-bottom: 1px solid var(--filet-doux); background: var(--surface); color: var(--encre-3); font-size: var(--texte-s); }
+.gr-filtre-actif { display: inline-flex; align-items: center; gap: var(--e-1); height: 22px; padding: 0 var(--e-1) 0 var(--e-2); border: 1px solid var(--accent-trait); border-radius: var(--rayon-plein); background: var(--accent-fond); color: var(--accent); font-size: var(--texte-s); }
+.gr-filtre-actif:hover { background: var(--survol); }
+.gr-filtre-actif b { font-weight: var(--graisse-forte); }
+
+/* Carte « Segment » : colonnes à cocher, type de chacune. */
+.gr-segments-choix { display: flex; flex-direction: column; gap: 2px; width: 280px; max-height: min(420px, var(--hauteur-disponible, 420px)); overflow-y: auto; }
+.gr-segments-choix h4 { margin-bottom: var(--e-1); color: var(--encre-3); font-size: var(--texte-s); font-weight: var(--graisse-moyenne); }
+.gr-segment-colonne { display: flex; align-items: center; gap: var(--e-2); min-height: 30px; padding: 0 var(--e-2); border-radius: var(--rayon-1); cursor: pointer; }
+.gr-segment-colonne:hover { background: var(--survol); }
+.gr-segment-colonne input { margin: 0; accent-color: var(--accent-plein); }
+.gr-segment-nom { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gr-segment-type { padding: 1px 7px; border-radius: var(--rayon-plein); background: var(--survol); color: var(--encre-3); font-size: var(--texte-xs); font-weight: var(--graisse-forte); white-space: nowrap; }
+
+/* En-tête : rien au repos hors colonne sans pendant ou ignorée ; l'en-tête entier ouvre la bulle de l'écart du total. */
+.gr .te-decor-entete { left: 0; right: 0; justify-content: flex-end; padding-right: 3px; pointer-events: none; }
+.gr-entete { display: inline-flex; align-items: center; gap: 2px; }
+.gr-total-zone { position: absolute; inset: 0; pointer-events: auto; cursor: help; }
+.gr-total-zone:focus-visible { box-shadow: inset var(--anneau); outline: none; }
+.gr-sans-pendant, .gr-ignoree-marque { position: relative; display: inline-flex; pointer-events: auto; }
+.gr-sans-pendant { color: var(--avertissement); }
+.gr-ignoree-marque { color: var(--encre-3); }
+.gr-detail-total h4 { margin-bottom: var(--e-2); font-size: var(--texte-m); }
+.gr-detail-total dl { display: grid; grid-template-columns: auto auto; gap: var(--e-1) var(--e-4); align-items: center; }
+.gr-detail-total dt { color: var(--encre-3); font-size: var(--texte-s); }
+.gr-detail-total dd { margin: 0; justify-self: end; }
+.gr-detail-origine { margin-top: var(--e-2); color: var(--encre-3); font-size: var(--texte-s); }
+
+/* Lignes : ajoutée (fond vert léger), supprimée (fond rouge léger, barrée, atténuée), non rapprochée : un filet de 3 px au bord gauche, qui ouvre la carte de la ligne ; fonds coupés avec les couleurs des écarts. */
+.gr:not([data-sans-ajoutees]) .te[data-vue="lisible"] .te-l[data-ton="ajoutee"] > .te-c { background: var(--ecart-ajoutee-fond); }
+.gr:not([data-sans-supprimees]) .te[data-vue="lisible"] .te-l[data-ton="supprimee"] > .te-c { background: var(--ecart-supprimee-fond); }
+.te-l[data-ton="supprimee"] > .te-c .te-t { opacity: .6; text-decoration: line-through; text-decoration-color: var(--ligne-supprimee-trait); }
+.gr-ligne { position: absolute; top: 0; bottom: 0; left: 0; width: 3px; padding: 0; border: 0; border-radius: 0; cursor: pointer; transition: width var(--duree-instant) var(--courbe-entree); }
+.gr-ligne:hover, .gr-ligne:focus-visible { width: 6px; outline: none; }
+.gr-ligne.ajoutee { background: var(--ligne-ajoutee-trait); }
+.gr-ligne.supprimee { background: var(--ligne-supprimee-trait); }
+.gr-ligne.nonRapprochee { background: var(--avertissement); }
+/* Marques d'une ligne dans la marge : repère du commentaire de ligne (point, coche s'il est justifié) ; « Justifier » au survol d'une ligne ajoutée ou supprimée. */
+.gr-ligne-marques { position: absolute; top: 0; bottom: 0; left: 0; width: 0; }
+.gr-ligne-repere { position: absolute; top: 50%; left: 6px; z-index: 1; display: grid; place-items: center; width: 8px; height: 8px; padding: 0; transform: translateY(-50%); border: 0; border-radius: var(--rayon-plein); background: var(--info); color: var(--te-feuille); box-shadow: 0 0 0 2px var(--te-feuille); cursor: pointer; }
+.gr-ligne-repere.justifiee { width: 14px; height: 14px; left: 4px; background: var(--favorable); }
+.gr-ligne-repere.suivie { width: 14px; height: 14px; left: 4px; background: var(--info); }
+.gr-ligne-repere.suivie.justifiee { background: var(--favorable); }
+.gr-justifier { position: absolute; top: 50%; left: 8px; z-index: 2; height: 20px; padding: 0 var(--e-2); transform: translateY(-50%); border: 1px solid var(--filet-fort); border-radius: var(--rayon-plein); background: var(--surface-2); color: var(--encre-2); font-size: var(--texte-xs); white-space: nowrap; box-shadow: var(--elevation-1); opacity: 0; pointer-events: none; transition: opacity var(--duree-instant) var(--courbe-entree); }
+.gr-ligne-repere + .gr-justifier { left: 22px; }
+.te-l:hover .gr-justifier { opacity: 1; pointer-events: auto; }
+.gr-justifier:hover { background: var(--survol); color: var(--encre); }
+.gr-justifiees { display: inline-flex; align-items: center; gap: 2px; margin-left: auto; color: var(--favorable); font-size: var(--texte-xs); }
+/* Mini-carte compacte : 320 px avec la bulle (290 px de contenu), jamais de défilement horizontal ; hauteur bornée sous la barre de la revue (44 px), défilement vertical au-delà. */
+.gr-carte { display: grid; gap: var(--e-2); width: 290px; min-width: 0; max-height: calc(100vh - 110px); overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; }
+.gr-carte > * { min-width: 0; }
+.gr-carte-tete { display: flex; align-items: flex-start; gap: 2px; margin-top: -4px; }
+.gr-carte-titre { flex: 1; min-width: 0; padding-top: 4px; }
+.gr-carte-pivot, .gr-carte-colonne { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gr-carte-pivot { color: var(--encre-2); }
+.gr-carte-pivot b { color: var(--titre); font-weight: var(--graisse-forte); }
+.gr-carte-designation { color: var(--encre-2); }
+.gr-carte-colonne { color: var(--encre-3); font-size: var(--texte-xs); }
+.gr-carte-icone { color: var(--encre-3); }
+.gr-carte-icone.suivi { color: var(--info); }
+.gr-carte-icone.justifie { color: var(--favorable); }
+.gr-carte-evolution { display: flex; flex-wrap: wrap; align-items: center; gap: 4px var(--e-2); min-width: 0; font-size: var(--texte-base); }
+.gr-carte-passage { display: inline-flex; flex: 0 1 auto; align-items: center; gap: 4px; min-width: 0; max-width: 100%; white-space: nowrap; }
+.gr-carte-passage > .icone { flex: none; color: var(--encre-3); }
+.gr-carte-valeur { flex: 0 1 auto; min-width: 2ch; overflow: hidden; color: var(--encre); text-overflow: ellipsis; }
+.gr-carte-ecart, .gr-carte-etat { flex: none; }
+.gr-carte-ecart { display: inline-flex; align-items: center; gap: 4px; }
+.gr-carte-ecart.faible { opacity: .7; }
+.gr-carte-relatif { font-size: var(--texte-s); }
+.gr-carte-relatif.favorable { color: var(--favorable); }
+.gr-carte-relatif.defavorable { color: var(--defavorable); }
+.gr-carte-relatif.neutre { color: var(--encre-2); }
+.gr-carte-calcule { flex: none; color: var(--encre-3); font-size: var(--texte-xs); }
+.gr-carte-etat { color: var(--encre-2); font-size: var(--texte-s); }
+.gr-carte-etat.ajoutee { color: var(--ligne-ajoutee-trait); }
+.gr-carte-etat.supprimee { color: var(--ligne-supprimee-trait); }
+.gr-carte-pastilles { display: flex; flex-wrap: wrap; gap: var(--e-1); }
+
+/* Commentaire : champ d'une ligne qui grandit avec le texte (six lignes au plus), envoi dans le champ ; cause et signature en petit. */
+.gr-saisie { display: grid; gap: 4px; }
+.gr-saisie-champ { display: flex; align-items: flex-end; gap: 2px; padding: 2px 2px 2px var(--e-2); border: 1px solid var(--filet-fort); border-radius: var(--rayon-2); background: var(--surface-creuse); }
+.gr-saisie-champ:focus-within { border-color: var(--accent-trait); box-shadow: 0 0 0 1px var(--accent-trait); }
+.gr-saisie-champ textarea { flex: 1; min-width: 0; min-height: calc(1lh + 8px); max-height: calc(6lh + 8px); padding: 4px 0; border: 0; outline: 0; background: none; color: var(--encre); font: inherit; font-size: var(--texte-s); line-height: 1.4; resize: none; field-sizing: content; overflow-y: auto; }
+.gr-saisie-champ textarea::placeholder { color: var(--encre-3); }
+.gr-saisie-pied { display: flex; align-items: center; gap: var(--e-2); min-width: 0; color: var(--encre-3); font-size: var(--texte-xs); }
+.gr-cause { display: inline-flex; flex: none; align-items: center; gap: 2px; height: 20px; padding: 0 6px; border: 1px solid var(--filet); border-radius: var(--rayon-plein); background: none; color: var(--encre-2); font-size: var(--texte-xs); }
+.gr-cause:hover { background: var(--survol); }
+.gr-saisie-auteur { min-width: 0; overflow: hidden; padding: 0; border: 0; background: none; color: var(--encre-3); font-size: var(--texte-xs); text-overflow: ellipsis; white-space: nowrap; }
+button.gr-saisie-auteur:hover { color: var(--encre-2); text-decoration: underline; }
+.gr-saisie-vide { color: var(--encre-3); font-size: var(--texte-s); }
+.gr-saisie-texte { font-size: var(--texte-s); white-space: pre-wrap; overflow-wrap: anywhere; }
+.gr-saisie-edition { display: grid; gap: var(--e-2); }
+
+/* Historique replié : versions, valeurs, passages modifiés, courbe, commentaires antérieurs. */
+.gr-details-tete { display: inline-flex; align-items: center; gap: 2px; justify-self: start; padding: 0; border: 0; background: none; color: var(--encre-3); font-size: var(--texte-xs); }
+.gr-details-tete:hover { color: var(--encre-2); }
+.gr-details-corps { display: grid; gap: var(--e-2); overflow: hidden; }
+.gr-carte-versions { display: flex; align-items: center; justify-content: space-between; padding: 2px; border-radius: var(--rayon-3); background: var(--surface-creuse); color: var(--encre-2); font-size: var(--texte-s); }
+.gr-details-valeurs { display: grid; gap: 2px; font-size: var(--texte-xs); }
+.gr-details-valeurs li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: var(--e-2); color: var(--encre-3); }
+.gr-details-valeurs li > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gr-details-valeurs li > span:nth-child(2) { max-width: 120px; color: var(--encre-2); text-align: right; }
+.gr-details-valeurs li.courante > span:first-child { color: var(--encre); font-weight: var(--graisse-moyenne); }
+.gr-carte-diff { max-height: 120px; overflow: auto; padding: var(--e-2); border-radius: var(--rayon-2); background: var(--surface-creuse); font-size: var(--texte-s); line-height: var(--interligne); overflow-wrap: anywhere; }
+.gr-carte-diff .ajout { border-radius: 2px; background: var(--favorable-fond); color: var(--favorable-encre); }
+.gr-carte-diff .retrait { border-radius: 2px; background: var(--defavorable-fond); color: var(--defavorable-encre); text-decoration: line-through; }
+.gr-carte-courbe { height: 32px; }
+.gr-anterieurs { display: grid; gap: var(--e-1); }
+.gr-anterieurs li { display: grid; gap: 2px; padding: var(--e-2); border-radius: var(--rayon-2); background: var(--surface-creuse); font-size: var(--texte-s); overflow-wrap: anywhere; }
+.gr-anterieur-tete, .gr-anterieur-pied { color: var(--encre-3); font-size: var(--texte-xs); }
+
+.gr-lien { display: inline-flex; align-items: center; gap: 2px; margin-left: var(--e-2); padding: 0; border: 0; background: none; color: var(--accent); font-size: var(--texte-s); }
+.gr-lien:hover { text-decoration: underline; }
+
+/* Réglages de colonne */
+.gr-reglages { width: 340px; max-height: min(640px, 80vh); overflow: auto; padding: var(--e-4); border: 1px solid var(--filet); border-radius: var(--rayon-4); background: var(--surface-3); box-shadow: var(--elevation-3); font-size: var(--texte-m); }
+.gr-reglages-champs { display: grid; gap: var(--e-3); margin: 0; padding: 0; border: 0; min-width: 0; }
+.gr-reglages-tete { display: flex; align-items: center; justify-content: space-between; }
+.gr-reglages-tete h3 { overflow: hidden; font-size: var(--texte-base); text-overflow: ellipsis; white-space: nowrap; }
+.gr-reglages-ligne { display: grid; grid-template-columns: 1fr 1fr; gap: var(--e-2); align-items: end; }
+.gr-reglages-sens { display: grid; gap: var(--e-2); }
+.gr-reglages-exemple { padding: var(--e-2) var(--e-3); border-left: 2px solid var(--accent-trait); border-radius: 0 var(--rayon-2) var(--rayon-2) 0; background: var(--accent-fond); color: var(--encre-2); font-size: var(--texte-s); }
+.gr-reglages-vide { color: var(--encre-3); }
+.gr-ordre { display: grid; gap: var(--e-2); }
+.gr-ordre-tete, .gr-ordre-vide { display: flex; align-items: center; justify-content: space-between; gap: var(--e-2); color: var(--encre-3); font-size: var(--texte-s); }
+.gr-ordre-liste { display: grid; gap: var(--e-1); }
+.gr-ordre-valeur { display: flex; align-items: center; gap: var(--e-2); padding: 2px var(--e-1) 2px var(--e-2); border: 1px solid var(--filet); border-radius: var(--rayon-2); background: var(--surface-2); cursor: grab; list-style: none; }
+.gr-ordre-valeur > span { flex: 1; }
+.gr-ordre-valeur:active { cursor: grabbing; }

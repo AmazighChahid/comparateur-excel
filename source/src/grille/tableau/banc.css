@@ -1,0 +1,17 @@
+/* Mise en page du banc d'essai du tableau façon Excel : barre de commandes, mesures, tableau sur toute la hauteur. */
+.bt { display: flex; flex-direction: column; height: 100vh; overflow: hidden; background: var(--fond); }
+.bt-barre { display: flex; align-items: center; flex-wrap: wrap; gap: var(--e-2) var(--e-3); padding: var(--e-3) var(--e-4); border-bottom: 1px solid var(--filet); background: var(--surface); }
+.bt-dossier { display: flex; align-items: center; gap: var(--e-2); width: 440px; }
+.bt-dossier > :first-child { flex: 1; }
+.bt-barre > .champ, .bt-barre > div:has(> .liste-declencheur) { min-width: 220px; }
+.bt-espace { flex: 1; }
+.bt-groupe { display: inline-flex; align-items: center; gap: var(--e-1); }
+.bt-zoom { min-width: 48px; text-align: center; color: var(--encre-2); font-size: var(--texte-s); }
+.bt-recherche { display: inline-flex; align-items: center; gap: var(--e-1); width: 300px; }
+.bt-recherche > :first-child { flex: 1; }
+.bt-compte { color: var(--encre-3); font-size: var(--texte-s); white-space: nowrap; }
+.bt-infos { display: flex; gap: var(--e-4); min-height: 22px; padding: var(--e-1) var(--e-4); color: var(--encre-3); font-size: var(--texte-xs); }
+.bt-evenement { color: var(--accent); }
+.bt-tableau { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; gap: var(--e-3); }
+.bt-tableau > .te { flex: 1; }
+.bt-chargement { display: grid; gap: var(--e-4); max-width: 720px; padding: var(--e-6); }

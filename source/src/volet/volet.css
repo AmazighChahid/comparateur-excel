@@ -1,0 +1,206 @@
+/* Volet des écarts : rail, panneau par-dessus ou ancré, en-tête compact, carte « Filtrer », liste à une ligne par écart, détail, actions groupées. Jetons de theme.css seulement ; préfixe vl-. */
+.vl { position: relative; z-index: var(--z-tiroir); flex: none; height: 100%; border-right: 1px solid var(--filet); background: var(--surface); }
+.vl-rail, .vl-panneau { position: absolute; top: 0; bottom: 0; left: 0; }
+
+/* Rail fermé : jauge et nombre à justifier ; filtres rapides au survol */
+.vl-rail { display: flex; flex-direction: column; align-items: center; gap: var(--e-2); width: 40px; padding: var(--e-2) 0; cursor: pointer; }
+.vl-rail-ouvrir { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 32px; padding: 6px 0 var(--e-2); border: 0; border-radius: var(--rayon-2); background: none; color: var(--encre-2); }
+.vl-rail-ouvrir:hover { background: var(--survol); color: var(--encre); }
+/* Ce que le rail compte, nommé : nombre en encre neutre, « à justifier » écrit le long du rail */
+.vl-rail-nombre { color: var(--titre); font-size: var(--texte-s); font-weight: var(--graisse-forte); }
+.vl-rail-libelle { font-size: var(--texte-xs); letter-spacing: .02em; white-space: nowrap; writing-mode: vertical-rl; transform: rotate(180deg); }
+.vl-rapides { display: flex; flex-direction: column; align-items: center; gap: 2px; padding-top: var(--e-1); border-top: 1px solid var(--filet-doux); opacity: 0; transform: translateX(-4px); pointer-events: none; transition: opacity var(--duree-rapide) var(--courbe-entree), transform var(--duree-rapide) var(--courbe-entree); }
+.vl-rail:hover .vl-rapides, .vl-rail:focus-within .vl-rapides { opacity: 1; transform: none; pointer-events: auto; }
+
+/* Panneau ouvert : par-dessus le tableau (ombre), ou ancré à côté */
+.vl-panneau { display: flex; overflow: hidden; border-right: 1px solid var(--filet); background: var(--surface); }
+.vl-panneau.flottant { box-shadow: var(--elevation-3); }
+.vl-panneau-contenu { position: relative; flex: none; display: flex; flex-direction: column; height: 100%; }
+.vl-panneau > .separateur { position: absolute; top: 0; right: 0; bottom: 0; z-index: 2; }
+
+/* En-tête compact : à justifier et outils, puis jauge et bilan sur une ligne */
+.vl-entete { flex: none; display: flex; flex-direction: column; gap: 2px; padding: 6px var(--e-2) 6px var(--e-3); border-bottom: 1px solid var(--filet-doux); }
+.vl-titre { display: flex; align-items: center; gap: var(--e-2); min-height: 30px; }
+.vl-jauge { flex: none; display: grid; place-items: center; border-radius: 50%; }
+.vl-titre h2 { font-family: var(--police); font-size: var(--texte-m); font-weight: var(--graisse-moyenne); color: var(--encre-2); white-space: nowrap; }
+.vl-titre h2 b { display: inline-block; color: var(--titre); font-weight: var(--graisse-forte); }
+.vl-titre-outils { display: flex; align-items: center; gap: 2px; margin-left: auto; }
+.vl-bilan { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; min-width: 0; font-size: var(--texte-xs); color: var(--encre-3); white-space: nowrap; }
+.vl-bilan > span { display: inline-flex; align-items: center; gap: 3px; }
+.vl-justifies { color: var(--encre-2); }
+.vl-bilan .ajoutees .icone { color: var(--ligne-ajoutee-trait); }
+.vl-bilan .supprimees .icone { color: var(--ligne-supprimee-trait); }
+.vl-bilan .cellules .icone { color: var(--cellule-modifiee-trait); }
+.vl-version { display: inline-flex; align-items: center; gap: 3px; min-width: 0; margin-left: auto; padding: 1px 4px; overflow: hidden; border: 0; border-radius: var(--rayon-1); background: none; color: var(--encre-2); font-size: var(--texte-xs); text-overflow: ellipsis; }
+.vl-version:hover { background: var(--survol); color: var(--encre); }
+.vl-recherche { flex: none; padding: 6px var(--e-2) 0 var(--e-3); }
+
+/* Carte « Filtrer » */
+.vl-carte { width: 340px; max-width: calc(100vw - 32px); max-height: min(560px, calc(100vh - 120px)); overflow-y: auto; }
+.vl-filtrer { display: flex; flex-direction: column; gap: 14px; }
+.vl-filtrer h3 { margin-bottom: 6px; font-family: var(--police); font-size: var(--texte-xs); font-weight: var(--graisse-forte); color: var(--encre-3); letter-spacing: .06em; text-transform: uppercase; }
+.vl-filtrer section > .segmente + .segmente { margin-top: 6px; }
+.vl-filtrer-choix { display: flex; flex-wrap: wrap; gap: 6px; }
+.vl-puces { display: flex; flex-wrap: wrap; gap: 6px; }
+.vl-puce { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px 0 8px; border: 1px solid var(--filet); border-radius: var(--rayon-plein); background: var(--surface-2); color: var(--encre-2); font-size: var(--texte-s); font-weight: var(--graisse-moyenne); white-space: nowrap; transition: background-color var(--duree-rapide) var(--courbe-entree), border-color var(--duree-rapide) var(--courbe-entree), color var(--duree-rapide) var(--courbe-entree); }
+.vl-puce:hover { border-color: var(--filet-fort); color: var(--encre); }
+.vl-puce em { font-style: normal; color: var(--encre-3); }
+.vl-puce.avertissement .icone { color: var(--avertissement); }
+.vl-puce.info .icone { color: var(--info); }
+.vl-puce.favorable .icone { color: var(--favorable); }
+.vl-puce.actif { border-color: var(--accent-trait); background: var(--accent-fond); color: var(--accent); }
+.vl-puce.actif.avertissement { border-color: var(--avertissement); background: var(--avertissement-fond); color: var(--avertissement-encre); }
+.vl-puce.actif.info { border-color: var(--info); background: var(--info-fond); color: var(--info-encre); }
+.vl-puce.actif.favorable { border-color: var(--favorable); background: var(--favorable-fond); color: var(--favorable-encre); }
+.vl-puce.actif.defavorable { border-color: var(--defavorable); background: var(--defavorable-fond); color: var(--defavorable-encre); }
+.vl-puce.actif em { color: inherit; }
+
+/* Filtres actifs en pastilles */
+.vl-actifs { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 6px var(--e-2) 6px var(--e-3); }
+.vl-actifs.vide { padding: 0; }
+.vl-affiches { margin-right: var(--e-1); font-size: var(--texte-xs); color: var(--encre-3); }
+.vl-affiches b { color: var(--encre-2); }
+.vl-pastille { display: inline-flex; align-items: center; gap: 4px; height: 22px; padding: 0 6px 0 9px; border: 0; border-radius: var(--rayon-plein); background: var(--accent-fond); color: var(--accent); font-size: var(--texte-xs); font-weight: var(--graisse-forte); white-space: nowrap; }
+.vl-pastille:hover { background: var(--selection-texte); }
+.vl-effacer { height: 22px; padding: 0 var(--e-1); border: 0; background: none; color: var(--encre-3); font-size: var(--texte-xs); text-decoration: underline; text-underline-offset: 2px; }
+.vl-effacer:hover { color: var(--encre); }
+
+/* Seuil de matérialité (dans la carte « Filtrer ») */
+.vl-seuil { display: flex; flex-direction: column; gap: 10px; }
+.vl-seuil-champs { display: grid; grid-template-columns: 1fr 1fr; gap: var(--e-2); }
+.vl-seuil-apercu { font-size: var(--texte-s); color: var(--encre-2); }
+.vl-seuil-apercu b { color: var(--encre); }
+.vl-seuil-actions { display: flex; justify-content: flex-end; gap: 6px; }
+.vl-seuil-bascules { display: flex; flex-direction: column; gap: 10px; padding-top: 10px; border-top: 1px solid var(--filet-doux); }
+
+/* Liste virtualisée */
+.vl-cadre { position: relative; flex: 1; display: flex; min-height: 0; overflow: hidden; }
+.vl-ombre { position: absolute; top: 0; right: 0; left: 0; z-index: 1; height: 1px; background: var(--filet); box-shadow: var(--elevation-2); opacity: 0; pointer-events: none; transition: opacity var(--duree-rapide) var(--courbe-entree); }
+.vl-ombre.visible { opacity: 1; }
+.vl-zone { flex: 1; min-width: 0; overflow-x: hidden; overflow-y: auto; outline: none; }
+.vl-plan { position: relative; width: 100%; }
+.vl-place { position: absolute; top: 0; right: 0; left: 0; padding: 1px var(--e-1); }
+.vl-vide { flex: 1; display: grid; place-items: center; padding: var(--e-6) var(--e-4); }
+
+/* Tête de groupe : bandeau marqué, séparé du groupe précédent, collé en haut de la liste pendant que ses écarts défilent ; écarts en retrait dessous */
+.vl-groupe { position: relative; display: flex; align-items: center; gap: 6px; width: 100%; height: 32px; padding: 0 var(--e-2) 0 6px; border: 0; border-radius: var(--rayon-2); background: var(--surface-2); color: var(--encre); font-size: var(--texte-s); text-align: left; box-shadow: inset 0 0 0 1px var(--filet-doux); }
+.vl-groupe:not(.premiere) { margin-top: 12px; }
+.vl-groupe:not(.premiere)::before { content: ""; position: absolute; top: -7px; right: var(--e-1); left: var(--e-1); height: 1px; background: var(--filet); }
+.vl-groupe:hover, .vl-groupe.courant { background: var(--surface-3); }
+.vl-groupe-chevron { display: flex; color: var(--encre-3); }
+.vl-groupe-libelle { min-width: 0; overflow: hidden; font-weight: var(--graisse-forte); color: var(--titre); text-overflow: ellipsis; white-space: nowrap; }
+.vl-groupe-comptes { flex: none; display: flex; align-items: center; gap: var(--e-2); margin-left: auto; font-size: var(--texte-xs); }
+.vl-groupe-comptes em { padding: 0 6px; border-radius: var(--rayon-plein); background: var(--surface-3); color: var(--encre-2); font-style: normal; font-weight: var(--graisse-forte); }
+.vl-groupe-reste { color: var(--encre-3); }
+.vl-collant { position: absolute; top: 0; right: 0; left: 0; z-index: 2; padding: 1px var(--e-1) 2px; background: var(--surface); box-shadow: var(--elevation-1); }
+.vl-collant .vl-groupe { margin-top: 0; }
+.vl-collant .vl-groupe::before { display: none; }
+.vl-zone.groupee .vl-el { margin-left: 12px; }
+
+/* Élément : une ligne au repos */
+.vl-el { position: relative; border-radius: var(--rayon-2); transition: background-color var(--duree-rapide) var(--courbe-entree), box-shadow var(--duree-rapide) var(--courbe-entree); }
+.vl-el:hover, .vl-el.courant { background: var(--survol); }
+.vl-el.selectionne { background: var(--selection); }
+.vl-el.vise { background: var(--accent-fond); }
+.vl-el.vise::before { content: ""; position: absolute; top: 7px; bottom: 7px; left: 0; width: 2px; border-radius: 0 2px 2px 0; background: var(--accent); }
+.vl-el.deplie { background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--filet), var(--elevation-1); }
+.vl-el .vl-tete { display: flex; align-items: center; gap: var(--e-2); width: 100%; height: 32px; padding: 0 30px 0 var(--e-2); border: 0; border-radius: var(--rayon-2); background: none; color: var(--encre); font-size: var(--texte-m); text-align: left; }
+.vl-el.faible .vl-tete { opacity: .55; }
+.vl-point { flex: none; display: grid; place-items: center; width: 16px; transition: opacity var(--duree-rapide) var(--courbe-entree); }
+.vl-point.avertissement { color: var(--avertissement); }
+.vl-point.info { color: var(--info); }
+.vl-point.favorable { color: var(--favorable); }
+/* Le drapeau « à suivre » reste visible au survol, quand le point de statut cède sa place à la case. */
+.vl-el:hover .vl-point.vl-drapeau, .vl-zone.avec-selection .vl-point.vl-drapeau { opacity: 1; }
+.vl-case { position: absolute; top: 8px; left: var(--e-2); z-index: 1; display: grid; place-items: center; width: 16px; height: 16px; padding: 0; border: 1.5px solid var(--filet-fort); border-radius: var(--rayon-1); background: var(--champ-fond); color: transparent; opacity: 0; transition: opacity var(--duree-rapide) var(--courbe-entree), background-color var(--duree-rapide) var(--courbe-entree), border-color var(--duree-rapide) var(--courbe-entree); }
+.vl-el:hover .vl-case, .vl-zone.avec-selection .vl-case { opacity: 1; }
+.vl-el:hover .vl-point, .vl-zone.avec-selection .vl-point { opacity: 0; }
+.vl-case[aria-checked="true"] { border-color: var(--accent-plein); background: var(--accent-plein); color: var(--sur-accent); }
+.vl-nom-col { flex: 0 1 auto; display: flex; gap: 6px; min-width: 0; overflow: hidden; white-space: nowrap; }
+.vl-nom { flex: none; color: var(--titre); font-weight: var(--graisse-forte); }
+.vl-col { min-width: 0; overflow: hidden; color: var(--encre-2); text-overflow: ellipsis; }
+.vl-col::before { content: "·"; margin-right: 6px; color: var(--encre-3); }
+.vl-milieu { flex: 1 1 0; display: grid; min-width: 24px; overflow: hidden; font-size: var(--texte-xs); color: var(--encre-3); white-space: nowrap; }
+.vl-milieu > * { grid-area: 1 / 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; transition: opacity var(--duree-rapide) var(--courbe-entree); }
+.vl-repos { text-align: right; }
+.vl-plus { display: flex; justify-content: flex-end; gap: 6px; opacity: 0; }
+.vl-el.avec-plus:hover .vl-plus, .vl-el.avec-plus.courant .vl-plus, .vl-el.avec-plus:focus-within .vl-plus { opacity: 1; }
+.vl-el.avec-plus:hover .vl-repos, .vl-el.avec-plus.courant .vl-repos, .vl-el.avec-plus:focus-within .vl-repos { opacity: 0; }
+.vl-relatif { flex: none; color: var(--encre-3); }
+.vl-cause { flex: none; padding: 0 5px; border-radius: var(--rayon-1); background: var(--surface-3); color: var(--encre-2); font-weight: var(--graisse-moyenne); }
+.vl-extrait { min-width: 0; overflow: hidden; color: var(--encre-2); text-overflow: ellipsis; }
+.vl-message { color: var(--encre-2); }
+.vl-ligne-etat { display: inline-flex; align-items: center; gap: 4px; color: var(--encre-2); }
+.vl-val { flex: none; display: inline-flex; align-items: center; gap: 5px; max-width: 45%; overflow: hidden; font-size: var(--texte-s); font-weight: var(--graisse-moyenne); text-overflow: ellipsis; white-space: nowrap; }
+.vl-val.favorable { color: var(--favorable-encre); }
+.vl-val.defavorable { color: var(--defavorable-encre); }
+.vl-val.neutre { color: var(--encre); }
+.vl-val .marque-ton { flex: none; }
+.vl-deplier { position: absolute; top: 4px; right: 2px; opacity: 0; transition: opacity var(--duree-rapide) var(--courbe-entree); }
+.vl-el:hover .vl-deplier, .vl-el.courant .vl-deplier, .vl-el.deplie .vl-deplier, .vl-el:focus-within .vl-deplier { opacity: 1; }
+
+/* Mise en lumière d'un écart visé depuis la grille : deux pulsations d'un anneau */
+.vl-pulsation { position: absolute; inset: -2px; border-radius: var(--rayon-3); box-shadow: 0 0 0 2px var(--accent); opacity: 0; pointer-events: none; animation: vl-pulsation calc(var(--duree-ample) * 1.6) var(--courbe-entree) 2; }
+@keyframes vl-pulsation { 0% { opacity: 0; transform: scale(1.03); } 35% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(1); } }
+
+/* Détail déplié */
+.vl-detail { display: flex; flex-direction: column; gap: 14px; padding: var(--e-1) var(--e-3) var(--e-3) 32px; }
+.vl-detail-ecart { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: var(--texte-s); color: var(--encre-2); }
+.vl-justification { display: flex; flex-direction: column; gap: 10px; }
+.vl-justification .segmente { align-self: flex-start; }
+.vl-etat { display: flex; align-items: center; gap: 4px; }
+.vl-etat .favorable { color: var(--favorable); }
+.vl-etat-libelle { margin-left: 4px; font-size: 12px; color: var(--encre-2); }
+.vl-lecture-seule { display: flex; flex-wrap: wrap; gap: 6px; }
+.vl-diff { padding: var(--e-2) 10px; border-radius: var(--rayon-2); background: var(--surface-creuse); font-size: var(--texte-s); white-space: pre-wrap; overflow-wrap: anywhere; }
+.vl-diff ins { border-radius: 2px; background: var(--favorable-fond); color: var(--favorable-encre); text-decoration: none; }
+.vl-diff del { border-radius: 2px; background: var(--defavorable-fond); color: var(--defavorable-encre); }
+.vl-meta { display: flex; align-items: center; gap: 6px; min-height: 28px; font-size: var(--texte-xs); color: var(--encre-3); }
+.vl-meta .bouton-icone-seul { margin-left: auto; }
+.vl-historique h3 { display: flex; align-items: center; gap: 6px; margin-bottom: 10px; font-family: var(--police); font-size: var(--texte-xs); color: var(--encre-3); letter-spacing: .06em; text-transform: uppercase; }
+.vl-etapes { position: relative; display: flex; flex-direction: column; gap: 7px; padding-left: 16px; }
+.vl-etapes::before { content: ""; position: absolute; top: 7px; bottom: 7px; left: 4px; width: 1px; background: var(--filet-fort); }
+.vl-etapes li { position: relative; display: flex; align-items: baseline; gap: var(--e-2); font-size: var(--texte-s); }
+.vl-etape-point { position: absolute; top: 4px; left: -16px; width: 9px; height: 9px; border: 2px solid var(--filet-fort); border-radius: 50%; background: var(--surface-2); }
+.vl-etapes li.change .vl-etape-point { border-color: var(--cellule-modifiee-trait); }
+.vl-etapes li.principale .vl-etape-point { border-color: var(--accent); background: var(--accent); }
+.vl-etape-libelle { flex: none; width: 120px; color: var(--encre-3); }
+.vl-etape-valeur { min-width: 0; color: var(--encre); overflow-wrap: anywhere; }
+.vl-etapes li.principale .vl-etape-libelle, .vl-etapes li.principale .vl-etape-valeur { color: var(--titre); font-weight: var(--graisse-forte); }
+.vl-anterieurs { display: flex; flex-direction: column; gap: var(--e-2); margin-top: 14px; }
+.vl-anterieurs li { padding: var(--e-2) 10px; border-left: 2px solid var(--filet-fort); border-radius: 0 var(--rayon-2) var(--rayon-2) 0; background: var(--surface-creuse); }
+.vl-anterieur-tete { font-size: var(--texte-xs); color: var(--encre-3); }
+.vl-anterieur-tete b { color: var(--encre-2); }
+.vl-anterieur-reperes { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 6px 0 4px; }
+.vl-anterieur-ecart { font-size: var(--texte-xs); color: var(--encre-2); }
+.vl-texte { font-size: var(--texte-s); color: var(--encre); white-space: pre-wrap; overflow-wrap: anywhere; }
+.vl-aucun { margin-top: 10px; font-size: var(--texte-xs); color: var(--encre-3); }
+
+/* Actions groupées */
+.vl-lot { position: absolute; right: var(--e-3); bottom: var(--e-3); left: var(--e-3); z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 2px; padding: 6px 6px 6px var(--e-3); border: 1px solid var(--filet); border-radius: var(--rayon-4); background: var(--surface-3); box-shadow: var(--elevation-3), var(--reflet); }
+.vl-lot-compte { margin-right: auto; font-size: var(--texte-s); font-weight: var(--graisse-forte); white-space: nowrap; }
+
+:root[data-mouvement="reduit"] .vl-pulsation { animation: vl-pulsation-fondu var(--duree-fondu) linear 2; }
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-mouvement]) .vl-pulsation { animation: vl-pulsation-fondu var(--duree-fondu) linear 2; }
+}
+@keyframes vl-pulsation-fondu { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
+
+/* Élément sur deux lignes : l'évolution d'abord, en grand ; ensuite, en petit, ce que le groupe ne dit pas déjà. */
+.vl-el .vl-tete { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto; column-gap: var(--e-2); row-gap: 1px; height: auto; min-height: 44px; padding: 5px 30px 5px var(--e-2); }
+.vl-reperes { grid-row: 1 / 3; display: flex; align-items: center; gap: 2px; }
+.vl-evolution { display: flex; align-items: baseline; gap: var(--e-2); min-width: 0; overflow: hidden; white-space: nowrap; font-size: var(--texte-m); }
+.vl-evolution .vl-valeurs { min-width: 0; overflow: hidden; color: var(--encre); text-overflow: ellipsis; }
+.vl-fleche { margin: 0 6px; color: var(--encre-3); }
+.vl-evolution .vl-val { max-width: none; font-size: var(--texte-m); font-weight: var(--graisse-forte); }
+.vl-evolution .vl-relatif { font-size: var(--texte-s); }
+.vl-qui { display: flex; align-items: baseline; gap: 6px; min-width: 0; overflow: hidden; white-space: nowrap; font-size: var(--texte-xs); color: var(--encre-2); }
+.vl-qui .vl-nom { flex: none; color: var(--encre-2); font-weight: var(--graisse-moyenne); }
+.vl-qui > * + *::before { content: "·"; margin-right: 6px; color: var(--encre-3); }
+.vl-qui .vl-col::before { margin-right: 6px; }
+.vl-extra, .vl-col, .vl-extrait { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.vl-qui .vl-cause::before { content: none; }
+.vl-choix-colonnes { display: flex; flex-direction: column; gap: 2px; padding: var(--e-2); }
+.vl-choix-colonnes p { margin: 0 0 var(--e-1); color: var(--encre-2); font-size: var(--texte-s); }
+.vl-choix-colonne { display: flex; align-items: center; gap: var(--e-2); padding: 4px 6px; border-radius: var(--rayon-1); font-size: var(--texte-s); cursor: pointer; }
+.vl-choix-colonne:hover { background: var(--survol); }

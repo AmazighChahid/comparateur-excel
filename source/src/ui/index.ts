@@ -1,0 +1,32 @@
+// Système d'interface du Comparateur : jetons de mouvement, icônes, composants ; seule porte d'entrée pour les autres modules.
+import "./controles.css";
+import "./couches.css";
+import "./retours.css";
+
+export { Anneau, Progression, Squelette, type ProprietesAnneau, type ProprietesProgression, type ProprietesSquelette } from "./Chargement";
+export { Bascule, Segmente, type OptionSegmente, type ProprietesBascule, type ProprietesSegmente } from "./Choix";
+export { Bouton, BoutonIcone, type EtatBouton, type ProprietesBouton, type ProprietesBoutonIcone, type TailleBouton, type VarianteBouton } from "./Bouton";
+export { Bulle, BulleAncree, type ProprietesBulle, type ProprietesBulleAncree } from "./Bulle";
+export { Carte, type ProprietesCarte } from "./Carte";
+export { CadreChamp, Champ, ChampNombre, type CadreDeChamp, type ProprietesChamp, type ProprietesChampNombre } from "./Champs";
+export { DansEmplacement, Emplacement, type NomEmplacement } from "./Emplacement";
+export { Erreur, type ProprietesErreur } from "./Erreur";
+export { Etapes, type Etape, type ProprietesEtapes } from "./Etapes";
+export { Fenetre, type ProprietesFenetre } from "./Fenetre";
+export { origineDe, placementCouche } from "./flottant";
+export { Galerie } from "./Galerie";
+export { Coche, Icone, nomsIcones, type NomIcone } from "./icones";
+export { Infobulle, type Ancre, type ProprietesInfobulle } from "./Infobulle";
+export { FournisseurInterface } from "./Interface";
+export { Liste, ListeRecherche, type OptionListe, type ProprietesListe, type ProprietesListeRecherche } from "./Listes";
+export { Menu, MenuContextuel, MenuPoint, type ElementMenu } from "./Menu";
+export { useDire, useFermerMessage, type Dire, type OptionsMessage, type TonMessage } from "./Messages";
+export * from "./mouvement";
+export { formaterNombre, lireNombre, type OptionsNombre } from "./nombres";
+export { Onglets, type Onglet, type ProprietesOnglets } from "./Onglets";
+export { reinitialiserPreferences, restaurerPreferences, usePreference } from "./preferences";
+export { correspond, useRaccourci, type OptionsRaccourci } from "./raccourci";
+export { Compteur, MarqueTon, Pastille, Tendance, varCouleur, type Lecture, type ProprietesCompteur, type ProprietesTendance, type Sens, type Ton } from "./Retours";
+export { largeurRail, Separateur, Tiroir, type ProprietesSeparateur, type ProprietesTiroir } from "./Tiroir";
+export { Touche } from "./Touche";
+export { Vide, type Illustration, type ProprietesVide } from "./Vide";

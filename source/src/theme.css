@@ -1,0 +1,155 @@
+/* Jetons des deux habillages (sombre par défaut, clair par data-habillage="clair" sur <html>), styles de base, transitions de vue, mouvement réduit. Aucune couleur hors d'ici. */
+:root {
+  color-scheme: dark;
+  --teinte-violet: #4B2882; --teinte-violet-fonce: #2A164A; --teinte-lavande: #CDBBDC; --teinte-orange: #FBAE40; --teinte-turquoise: #009CBC; --teinte-corail: #F26B43;
+  /* Surfaces : fond de page, panneau, élément posé, couche flottante */
+  --fond: #0E0D12; --surface: #15141A; --surface-2: #1B1A21; --surface-3: #232229; --surface-creuse: #111015;
+  --filet: #2A2831; --filet-doux: #1F1E25; --filet-fort: #3B3944;
+  --survol: rgba(255, 255, 255, .055); --appui: rgba(255, 255, 255, .09); --selection: rgba(167, 139, 250, .16); --selection-texte: rgba(167, 139, 250, .35);
+  --voile: rgba(6, 5, 10, .62);
+  /* Encres */
+  --encre: #ECEAF2; --encre-2: #B5B1C0; --encre-3: #8F8B9B; --encre-desactivee: #5F5C69; --titre: #F5F2FC;
+  /* Accent et signal */
+  --accent: #A78BFA; --accent-plein: #6D4FD6; --accent-plein-survol: #7B5EE2; --accent-fond: rgba(167, 139, 250, .14); --accent-trait: rgba(167, 139, 250, .5); --sur-accent: #FFFFFF;
+  --signal: #FBAE40; --signal-survol: #FFBE60; --sur-signal: #2A164A;
+  /* Tons de lecture : trait (marque graphique), encre (texte), fond (pastille) */
+  --favorable: #3DD68C; --favorable-encre: #6BE3A6; --favorable-fond: rgba(61, 214, 140, .13);
+  --defavorable: #F2555A; --defavorable-encre: #FF8E92; --defavorable-fond: rgba(242, 85, 90, .14);
+  --neutre: #8A9BB4; --neutre-encre: #AEBCD1; --neutre-fond: rgba(138, 155, 180, .15);
+  --avertissement: #F5B544; --avertissement-encre: #FFCC70; --avertissement-fond: rgba(245, 181, 68, .13);
+  --info: #22B8D6; --info-encre: #6AD3EA; --info-fond: rgba(34, 184, 214, .13);
+  /* Séries des graphiques : six teintes validées par la skill dataviz (validate_palette.js), dans un ordre fixe ; un total se trace dans la première */
+  --g-serie-1: #9085E9; --g-serie-2: #D95926; --g-serie-3: #199EB8; --g-serie-4: #D55181; --g-serie-5: #C98500; --g-serie-6: #3987E5;
+  --g-total: var(--g-serie-1);
+  /* États de ligne et de cellule */
+  --ligne-ajoutee-fond: rgba(61, 214, 140, .09); --ligne-ajoutee-trait: #3DD68C;
+  --ligne-supprimee-fond: rgba(255, 255, 255, .03); --ligne-supprimee-encre: #8E8A99; --ligne-supprimee-trait: #F2555A;
+  /* Grille, vue lisible : fonds francs des écarts (texte AA dessus), lignes ajoutées et supprimées, en-tête, séparateurs, synthèses, barres de données. */
+  --ecart-favorable-fond: #1D5A3B; --ecart-defavorable-fond: #6A2A2E; --ecart-neutre-fond: #5C4914; --ecart-ajoutee-fond: #1B2F2A; --ecart-supprimee-fond: #301C22;
+  --grille-entete-fond: #1B1A21; --grille-separateur: #25242C; --grille-synthese-fond: rgba(255, 255, 255, .04); --grille-barre: #7B68DA;
+  --cellule-modifiee-fond: rgba(245, 181, 68, .12); --cellule-modifiee-trait: #F5B544;
+  /* Messages brefs et infobulles */
+  --message-fond: #2B2934; --message-encre: #F3F1F8; --infobulle-fond: #2E2C37; --infobulle-encre: #F3F1F8;
+  /* Sur les fonds sombres des messages et infobulles, dans les deux habillages */
+  --sur-sombre-encre-2: rgba(243, 241, 248, .74); --sur-sombre-filet: rgba(255, 255, 255, .2); --sur-sombre-survol: rgba(255, 255, 255, .12);
+  /* Contrôles */
+  --champ-fond: #18171D; --piste-eteinte: #6A6676; --reflet-squelette: rgba(255, 255, 255, .06);
+  /* Élévations */
+  --elevation-1: 0 1px 2px rgba(0, 0, 0, .45);
+  --elevation-2: 0 1px 2px rgba(0, 0, 0, .4), 0 6px 16px rgba(0, 0, 0, .36);
+  --elevation-3: 0 2px 6px rgba(0, 0, 0, .4), 0 16px 40px rgba(0, 0, 0, .55);
+  --reflet: inset 0 1px 0 rgba(255, 255, 255, .05);
+  --anneau: 0 0 0 2px var(--fond), 0 0 0 4px rgba(167, 139, 250, .75);
+  --anneau-champ: 0 0 0 3px rgba(167, 139, 250, .28);
+}
+:root[data-habillage="clair"] {
+  color-scheme: light;
+  --fond: #F6F5F9; --surface: #FFFFFF; --surface-2: #FFFFFF; --surface-3: #FFFFFF; --surface-creuse: #F1EFF5;
+  --filet: #E4E1EA; --filet-doux: #EEECF2; --filet-fort: #CFCBD8;
+  --survol: rgba(42, 22, 74, .045); --appui: rgba(42, 22, 74, .085); --selection: rgba(75, 40, 130, .09); --selection-texte: rgba(75, 40, 130, .2);
+  --voile: rgba(30, 18, 50, .34);
+  --encre: #1E1A26; --encre-2: #55505E; --encre-3: #6B6676; --encre-desactivee: #A7A2B1; --titre: #2A164A;
+  --accent: #4B2882; --accent-plein: #4B2882; --accent-plein-survol: #5B3599; --accent-fond: #EFE8F8; --accent-trait: rgba(75, 40, 130, .4); --sur-accent: #FFFFFF;
+  --signal: #FBAE40; --signal-survol: #F9A21F; --sur-signal: #2A164A;
+  --favorable: #13A155; --favorable-encre: #0B6A37; --favorable-fond: #E2F5EA;
+  --defavorable: #D93A40; --defavorable-encre: #A3232A; --defavorable-fond: #FCE8E9;
+  --neutre: #6B7A93; --neutre-encre: #44526A; --neutre-fond: #ECEFF4;
+  --avertissement: #B87D00; --avertissement-encre: #7A5100; --avertissement-fond: #FFF2D6;
+  --info: #009CBC; --info-encre: #00667C; --info-fond: #DEF2F7;
+  --g-serie-1: #6250D6; --g-serie-2: #EB6834; --g-serie-3: #009CBC; --g-serie-4: #D55181; --g-serie-5: #C98500; --g-serie-6: #2A78D6;
+  --ligne-ajoutee-fond: #E9F7EF; --ligne-ajoutee-trait: #13A155;
+  --ligne-supprimee-fond: #F3F2F6; --ligne-supprimee-encre: #6F6A7A; --ligne-supprimee-trait: #D93A40;
+  --ecart-favorable-fond: #BDE7CB; --ecart-defavorable-fond: #F6C5C3; --ecart-neutre-fond: #F4DD9B; --ecart-ajoutee-fond: #E2F4E9; --ecart-supprimee-fond: #FBE6E6;
+  --grille-entete-fond: #F6F5F9; --grille-separateur: #ECEAF1; --grille-synthese-fond: rgba(42, 22, 74, .04); --grille-barre: #9D8DE3;
+  --cellule-modifiee-fond: #FFF2D6; --cellule-modifiee-trait: #B87D00;
+  --message-fond: #2A164A; --message-encre: #F6F2FC; --infobulle-fond: #2A164A; --infobulle-encre: #F6F2FC;
+  --champ-fond: #FFFFFF; --piste-eteinte: #8E899A; --reflet-squelette: rgba(255, 255, 255, .75);
+  --elevation-1: 0 1px 2px rgba(42, 22, 74, .08);
+  --elevation-2: 0 1px 2px rgba(42, 22, 74, .06), 0 6px 18px rgba(42, 22, 74, .09);
+  --elevation-3: 0 2px 6px rgba(42, 22, 74, .08), 0 18px 44px rgba(42, 22, 74, .16);
+  --reflet: inset 0 1px 0 rgba(255, 255, 255, .6);
+  --anneau: 0 0 0 2px var(--fond), 0 0 0 4px rgba(75, 40, 130, .6);
+  --anneau-champ: 0 0 0 3px rgba(75, 40, 130, .18);
+}
+:root {
+  /* Rayons */
+  --rayon-1: 4px; --rayon-2: 6px; --rayon-3: 8px; --rayon-4: 12px; --rayon-5: 16px; --rayon-plein: 999px;
+  /* Espacements : grille de 4 px */
+  --e-1: 4px; --e-2: 8px; --e-3: 12px; --e-4: 16px; --e-5: 20px; --e-6: 24px; --e-8: 32px; --e-10: 40px; --e-12: 48px; --e-16: 64px;
+  /* Typographie : polices du système, aucune ressource externe */
+  --police: Aptos, "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --police-titre: Aptos, "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  --police-fixe: "Cascadia Mono", Consolas, "Courier New", monospace;
+  --texte-xs: 11px; --texte-s: 12px; --texte-m: 13px; --texte-base: 14px; --texte-l: 16px; --texte-xl: 20px; --texte-2xl: 26px; --texte-3xl: 34px;
+  --interligne: 1.45; --interligne-serre: 1.2;
+  --graisse-normale: 400; --graisse-moyenne: 500; --graisse-forte: 600;
+  /* Hauteurs des contrôles */
+  --controle-petit: 28px; --controle-moyen: 32px; --controle-grand: 40px;
+  /* Mouvement : mêmes valeurs que ui/mouvement.ts, pour les transitions CSS */
+  --duree-instant: 90ms; --duree-rapide: 160ms; --duree-standard: 240ms; --duree-ample: 380ms; --duree-fondu: 120ms; --duree-defilement: 700ms;
+  --courbe-entree: cubic-bezier(.2, .8, .2, 1); --courbe-sortie: cubic-bezier(.4, 0, 1, 1);
+  /* Couches */
+  --z-collant: 10; --z-tiroir: 20; --z-voile: 100; --z-fenetre: 110; --z-flottant: 200; --z-infobulle: 300; --z-messages: 400;
+}
+
+/* Base */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; font: var(--texte-base)/var(--interligne) var(--police); color: var(--encre); background: var(--fond); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; font-feature-settings: "cv11", "ss01"; }
+button, input, select, textarea { font: inherit; color: inherit; letter-spacing: inherit; }
+button { cursor: pointer; }
+h1, h2, h3, h4, p, ol, ul, figure, pre { margin: 0; }
+h1, h2, h3, h4 { font-family: var(--police-titre); color: var(--titre); font-weight: var(--graisse-forte); letter-spacing: -.01em; }
+ol, ul { padding: 0; list-style: none; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+code, pre { font-family: var(--police-fixe); }
+mark { background: var(--selection-texte); color: inherit; border-radius: 2px; }
+::selection { background: var(--selection-texte); }
+:focus-visible { outline: none; box-shadow: var(--anneau); }
+/* Zone principale : reçoit le focus rendu par une fenêtre quand son déclencheur a disparu (ui/Fenetre.tsx), sans anneau */
+main:focus-visible { box-shadow: none; }
+.lecteur { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.chiffres { font-variant-numeric: tabular-nums; }
+
+/* Barres de défilement fines, aux couleurs de l'habillage */
+* { scrollbar-width: thin; scrollbar-color: var(--filet-fort) transparent; }
+
+/* Transitions de vue, 240 ms au plus, abrégées par un geste (ui/mouvement.ts) : jamais deux états lisibles l'un sur l'autre. Chaque élément nommé s'efface en 90 ms jusqu'à 35 %, cède alors la place d'un coup au nouveau, qui paraît à 35 % (même instant, 37,5 % de la durée) et entre en 150 ms : jamais d'image vide ni double ; .vue-ecran glisse selon le sens (data-sens posé par transitionDeVue). La racine (barres, pieds) change d'un coup : un fondu enchaîné y superposerait les textes qui changent */
+.vue-ecran { view-transition-name: ecran; }
+::view-transition { pointer-events: none; }
+::view-transition-group(*) { animation-duration: var(--duree-standard); animation-timing-function: var(--courbe-entree); }
+::view-transition-old(*) { animation: var(--duree-instant) var(--courbe-entree) both vue-fondu-sortie; mix-blend-mode: normal; }
+::view-transition-new(*) { animation: var(--duree-standard) var(--courbe-entree) both vue-fondu-entree; mix-blend-mode: normal; }
+::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+::view-transition-old(ecran) { animation-name: vue-sortie-avant; }
+::view-transition-new(ecran) { animation-name: vue-entree-avant; }
+html[data-sens="arriere"]::view-transition-old(ecran) { animation-name: vue-sortie-arriere; }
+html[data-sens="arriere"]::view-transition-new(ecran) { animation-name: vue-entree-arriere; }
+@keyframes vue-sortie-avant { 99.9% { opacity: .35; transform: translateX(-20px); } to { opacity: 0; transform: translateX(-20px); } }
+@keyframes vue-entree-avant { 0%, 37.5% { opacity: 0; transform: translateX(40px); } 37.6% { opacity: .35; transform: translateX(40px); } }
+@keyframes vue-sortie-arriere { 99.9% { opacity: .35; transform: translateX(20px); } to { opacity: 0; transform: translateX(20px); } }
+@keyframes vue-entree-arriere { 0%, 37.5% { opacity: 0; transform: translateX(-40px); } 37.6% { opacity: .35; transform: translateX(-40px); } }
+/* Bascule d'habillage : le nouvel habillage se dévoile en cercle, ou par un fondu court (animés par basculerHabillage) ; aucun élément nommé ne s'en détache, aucun menu ne reste en fantôme sur les instantanés */
+html[data-transition="habillage"] * { view-transition-name: none !important; }
+html[data-transition="habillage"] .couche:has(> .menu) { visibility: hidden; }
+html[data-transition="habillage"] *, html[data-transition="habillage"] *::before, html[data-transition="habillage"] *::after { transition: none !important; }
+html[data-transition="habillage"]::view-transition-old(root), html[data-transition="habillage"]::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+html[data-transition="habillage"]::view-transition-new(root) { z-index: 1; }
+
+/* Mouvement réduit (choix « réduit » des préférences, ou réglage du système sauf choix « complet ») : fondus de 120 ms au plus à la place des mouvements (Motion saute de lui-même transformations et tailles) */
+:root[data-mouvement="reduit"]::view-transition-group(*) { animation-duration: var(--duree-fondu) !important; }
+:root[data-mouvement="reduit"]::view-transition-old(*) { animation-duration: calc(var(--duree-fondu) * .375) !important; }
+:root[data-mouvement="reduit"]::view-transition-new(*) { animation-duration: var(--duree-fondu) !important; }
+:root[data-mouvement="reduit"]::view-transition-old(ecran) { animation-name: vue-fondu-sortie !important; }
+:root[data-mouvement="reduit"]::view-transition-new(ecran) { animation-name: vue-fondu-entree !important; }
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-mouvement])::view-transition-group(*) { animation-duration: var(--duree-fondu) !important; }
+  :root:not([data-mouvement])::view-transition-old(*) { animation-duration: calc(var(--duree-fondu) * .375) !important; }
+  :root:not([data-mouvement])::view-transition-new(*) { animation-duration: var(--duree-fondu) !important; }
+  :root:not([data-mouvement])::view-transition-old(ecran) { animation-name: vue-fondu-sortie !important; }
+  :root:not([data-mouvement])::view-transition-new(ecran) { animation-name: vue-fondu-entree !important; }
+}
+@keyframes vue-fondu-sortie { 99.9% { opacity: .35; } to { opacity: 0; } }
+@keyframes vue-fondu-entree { 0%, 37.5% { opacity: 0; } 37.6% { opacity: .35; } }
+

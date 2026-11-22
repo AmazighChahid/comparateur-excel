@@ -1,0 +1,41 @@
+/* Graphiques : marques, axes, infobulle ; couleurs des séries (--g-serie-*, --g-total) et tout le reste viennent de theme.css. */
+
+.graphique { position: relative; display: flex; flex-direction: column; width: 100%; height: 100%; min-height: 120px; }
+.g-legende { display: flex; flex-wrap: wrap; gap: 4px 16px; padding-bottom: 10px; font-size: 12px; color: var(--encre-2); }
+.g-legende span { display: inline-flex; align-items: center; gap: 7px; max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.g-cle { display: inline-block; flex: none; }
+.g-cle.barre { width: 10px; height: 10px; border-radius: 3px; }
+.g-cle.trait { width: 14px; height: 2px; border-radius: 1px; }
+.g-plan { position: relative; flex: 1; min-height: 0; }
+.g-svg { position: absolute; inset: 0; display: block; overflow: visible; font-variant-numeric: tabular-nums; }
+.g-svg text { font-size: 11px; fill: var(--encre-3); }
+.g-svg .g-categorie, .g-svg .g-nom { fill: var(--encre-2); }
+.g-svg .g-valeur { font-size: 12px; font-weight: 600; fill: var(--encre); }
+.g-grille, .g-zero { stroke-width: 1; shape-rendering: crispEdges; }
+.g-grille { stroke: var(--filet-doux); }
+.g-zero { stroke: var(--filet-fort); }
+/* Coupure d'une barre de total sur une échelle resserrée : trait de la couleur du fond du graphique (--g-fond, posé par son conteneur). */
+.g-coupure { fill: none; stroke: var(--g-fond, var(--surface)); stroke-width: 2.5; }
+.g-lien { stroke: var(--encre-3); stroke-width: 1; stroke-opacity: .55; shape-rendering: crispEdges; }
+.g-ligne { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.g-point { stroke: var(--surface); stroke-width: 2; }
+.g-fleche { fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.g-reticule { stroke: var(--encre-3); stroke-width: 1; shape-rendering: crispEdges; }
+.g-groupe { transition: opacity var(--duree-rapide) ease; }
+.g-groupe.estompe { opacity: .35; }
+.g-bande { fill: var(--survol); }
+.g-cible { fill: transparent; outline: none; }
+.g-cible:focus-visible { stroke: var(--accent); stroke-width: 2; }
+.g-vide { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; color: var(--encre-3); font-size: 13px; }
+
+.g-infobulle { position: fixed; left: 0; top: 0; z-index: var(--z-infobulle); min-width: 168px; max-width: 300px; padding: 9px 12px 8px; border: 1px solid var(--filet); border-radius: 10px; background: var(--surface-3); box-shadow: var(--elevation-3); font-size: 12px; pointer-events: none; transform-origin: 0 0; font-variant-numeric: tabular-nums; }
+.g-infobulle-titre { margin: 0 0 5px; color: var(--encre-2); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.g-infobulle-ligne { display: flex; align-items: center; justify-content: space-between; gap: 18px; line-height: 21px; }
+.g-infobulle-ligne span { display: inline-flex; align-items: center; gap: 7px; min-width: 0; overflow: hidden; color: var(--encre-3); text-overflow: ellipsis; white-space: nowrap; }
+.g-infobulle-ligne b { color: var(--encre); font-weight: 600; white-space: nowrap; }
+
+.g-etincelle { position: relative; display: inline-block; vertical-align: middle; }
+.g-etincelle svg { position: absolute; inset: 0; display: block; overflow: visible; }
+.g-etincelle .g-ligne { stroke-width: 1.5; }
+.g-etincelle .g-point { r: 2.5px; stroke-width: 1.5; }
+.g-etincelle-vide { display: grid; place-items: center; height: 100%; color: var(--encre-3); font-size: 12px; }

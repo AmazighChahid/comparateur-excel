@@ -1,0 +1,123 @@
+/* Contrôles : boutons, touches, infobulle, champs, listes, bascule, choix segmenté, onglets. Couleurs : jetons de theme.css seulement. */
+.icone { flex: none; display: block; }
+
+/* Boutons */
+.bouton { position: relative; display: inline-flex; align-items: center; justify-content: center; height: var(--controle-moyen); padding: 0 var(--e-3); border: 1px solid transparent; border-radius: var(--rayon-3); font-size: var(--texte-m); font-weight: var(--graisse-forte); line-height: 1; white-space: nowrap; user-select: none; transition: background-color var(--duree-rapide) var(--courbe-entree), border-color var(--duree-rapide) var(--courbe-entree), box-shadow var(--duree-rapide) var(--courbe-entree), color var(--duree-rapide) var(--courbe-entree); }
+.bouton-contenu { display: inline-flex; align-items: center; gap: var(--e-2); transition: opacity var(--duree-fondu) var(--courbe-entree); }
+.bouton[data-superpose] .bouton-contenu { opacity: 0; }
+.bouton-superpose { position: absolute; inset: 0; display: grid; place-items: center; }
+.bouton-icone { display: inline-grid; place-items: center; width: 16px; height: 16px; }
+.bouton-icone > span { display: inline-grid; place-items: center; }
+.bouton.petit { height: var(--controle-petit); padding: 0 10px; font-size: var(--texte-s); border-radius: var(--rayon-2); }
+.bouton.petit .bouton-contenu { gap: 6px; }
+.bouton.grand { height: var(--controle-grand); padding: 0 var(--e-4); font-size: var(--texte-base); border-radius: 10px; }
+.bouton.grand .bouton-icone { width: 18px; height: 18px; }
+.bouton.principal { background: var(--accent-plein); color: var(--sur-accent); box-shadow: var(--elevation-1), var(--reflet); }
+.bouton.principal:hover:not(:disabled) { background: var(--accent-plein-survol); box-shadow: var(--elevation-2), var(--reflet); }
+.bouton.marque { background: var(--signal); color: var(--sur-signal); box-shadow: var(--elevation-1); }
+.bouton.marque:hover:not(:disabled) { background: var(--signal-survol); box-shadow: var(--elevation-2); }
+.bouton.secondaire { border-color: var(--filet); background: var(--surface-2); color: var(--encre); box-shadow: var(--elevation-1); }
+.bouton.secondaire:hover:not(:disabled) { border-color: var(--filet-fort); box-shadow: var(--elevation-2); }
+.bouton.discret { background: transparent; color: var(--encre-2); }
+.bouton.discret:hover:not(:disabled) { background: var(--survol); color: var(--encre); }
+.bouton.danger { border-color: color-mix(in srgb, var(--defavorable) 35%, transparent); background: var(--defavorable-fond); color: var(--defavorable-encre); }
+.bouton.danger:hover:not(:disabled) { border-color: var(--defavorable); }
+.bouton:disabled { opacity: .45; cursor: not-allowed; box-shadow: none; }
+.bouton[aria-busy] { cursor: progress; opacity: 1; }
+.bouton.principal .touche, .bouton.marque .touche { border-color: currentColor; background: transparent; color: inherit; opacity: .75; }
+.rond { display: block; width: 14px; height: 14px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: tourne .7s linear infinite; }
+@keyframes tourne { to { transform: rotate(360deg); } }
+
+.bouton-icone-seul { position: relative; display: inline-grid; place-items: center; flex: none; width: var(--controle-moyen); height: var(--controle-moyen); padding: 0; border: 1px solid transparent; border-radius: var(--rayon-3); background: transparent; color: var(--encre-2); transition: background-color var(--duree-rapide) var(--courbe-entree), color var(--duree-rapide) var(--courbe-entree), border-color var(--duree-rapide) var(--courbe-entree); }
+.bouton-icone-seul.petit { width: var(--controle-petit); height: var(--controle-petit); border-radius: var(--rayon-2); }
+.bouton-icone-seul.grand { width: var(--controle-grand); height: var(--controle-grand); border-radius: 10px; }
+.bouton-icone-seul:hover:not(:disabled) { background: var(--survol); color: var(--encre); }
+.bouton-icone-seul[aria-expanded="true"], .bouton-icone-seul:active:not(:disabled) { background: var(--appui); color: var(--encre); }
+.bouton-icone-seul.actif { background: var(--accent-fond); color: var(--accent); }
+.bouton-icone-seul.secondaire { border-color: var(--filet); background: var(--surface-2); box-shadow: var(--elevation-1); }
+.bouton-icone-seul.principal { background: var(--accent-plein); color: var(--sur-accent); }
+.bouton-icone-seul.principal:hover:not(:disabled) { background: var(--accent-plein-survol); color: var(--sur-accent); }
+.bouton-icone-seul:disabled { opacity: .4; cursor: not-allowed; }
+
+/* Touches de clavier */
+.touches { display: inline-flex; align-items: center; gap: 3px; }
+.touche { display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 5px; border: 1px solid var(--filet-fort); border-bottom-width: 2px; border-radius: 5px; background: var(--surface-creuse); font: var(--graisse-moyenne) var(--texte-xs)/1 var(--police); color: var(--encre-2); }
+.touches.discret .touche { border-bottom-width: 1px; background: transparent; }
+
+/* Infobulle */
+.couche-infobulle { z-index: var(--z-infobulle); pointer-events: none; }
+.infobulle { display: flex; align-items: center; gap: var(--e-2); max-width: 300px; padding: 5px 8px; border: 1px solid var(--sur-sombre-filet); border-radius: var(--rayon-2); background: var(--infobulle-fond); color: var(--infobulle-encre); box-shadow: var(--elevation-2); font-size: var(--texte-s); font-weight: var(--graisse-moyenne); line-height: 1.3; }
+.infobulle .touche { border-color: var(--sur-sombre-filet); color: var(--sur-sombre-encre-2); }
+
+/* Champs */
+.champ { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.champ-libelle { font-size: var(--texte-s); font-weight: var(--graisse-forte); color: var(--encre-2); }
+.champ-cadre { position: relative; display: flex; align-items: center; gap: var(--e-2); min-height: var(--controle-moyen); padding: 0 10px; border: 1px solid var(--filet); border-radius: var(--rayon-3); background: var(--champ-fond); color: var(--encre-3); transition: border-color var(--duree-rapide) var(--courbe-entree), box-shadow var(--duree-rapide) var(--courbe-entree); }
+.champ-cadre:hover { border-color: var(--filet-fort); }
+.champ-cadre:focus-within { border-color: var(--accent); box-shadow: var(--anneau-champ); }
+.champ.en-erreur .champ-cadre { border-color: var(--defavorable); }
+.champ.en-erreur .champ-cadre:focus-within { box-shadow: 0 0 0 3px var(--defavorable-fond); }
+.champ.desactive { opacity: .55; }
+.champ-cadre input, .champ-cadre textarea { flex: 1; min-width: 0; height: 30px; padding: 0; border: 0; outline: 0; background: none; color: var(--encre); font-size: var(--texte-m); }
+.champ-cadre input:focus-visible, .champ-cadre textarea:focus-visible, .champ-cadre button:focus-visible { box-shadow: none; }
+.champ-cadre input::-webkit-search-cancel-button { display: none; }
+.champ-cadre:has(textarea) { align-items: flex-start; padding-top: 6px; padding-bottom: 6px; }
+.champ-cadre textarea { height: auto; min-height: 60px; max-height: 240px; resize: none; field-sizing: content; line-height: var(--interligne); }
+.champ-cadre input.chiffres { text-align: right; }
+::placeholder { color: var(--encre-3); opacity: 1; }
+.champ-aide { font-size: var(--texte-s); color: var(--encre-3); }
+.champ-erreur { display: flex; align-items: center; gap: 6px; font-size: var(--texte-s); font-weight: var(--graisse-moyenne); color: var(--defavorable-encre); }
+.champ-suffixe { font-size: var(--texte-s); color: var(--encre-3); white-space: nowrap; }
+.champ-effacer { display: grid; place-items: center; flex: none; width: 20px; height: 20px; padding: 0; border: 0; border-radius: 50%; background: var(--survol); color: var(--encre-2); }
+.champ-effacer:hover { background: var(--appui); color: var(--encre); }
+.champ-pas { display: flex; flex-direction: column; margin-right: -6px; }
+.champ-pas button { display: grid; place-items: center; width: 18px; height: 14px; padding: 0; border: 0; border-radius: 3px; background: none; color: var(--encre-3); }
+.champ-pas button:hover { background: var(--survol); color: var(--encre); }
+
+/* Listes */
+.liste-declencheur { flex: 1; display: flex; align-items: center; gap: var(--e-2); min-width: 0; height: 30px; margin: 0 -10px; padding: 0 10px; border: 0; background: none; color: var(--encre); font-size: var(--texte-m); text-align: left; }
+.liste-declencheur > .icone { color: var(--encre-2); }
+.liste-valeur, .liste-attente { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.liste-attente { color: var(--encre-3); }
+.liste-chevron { display: grid; place-items: center; flex: none; color: var(--encre-3); }
+button.liste-chevron { padding: 2px; border: 0; border-radius: var(--rayon-1); background: none; }
+button.liste-chevron:hover { color: var(--encre); }
+
+/* Interrupteur */
+.bascule { display: inline-flex; align-items: flex-start; gap: 10px; }
+.bascule.desactive { opacity: .5; }
+.bascule-piste { flex: none; display: flex; align-items: center; justify-content: flex-start; width: 34px; height: 20px; margin-top: 1px; padding: 2px; border: 0; border-radius: var(--rayon-plein); background: var(--piste-eteinte); transition: background-color var(--duree-rapide) var(--courbe-entree); }
+.bascule-piste.active { background: var(--accent-plein); }
+.bascule-bouton { display: block; width: 16px; height: 16px; border-radius: 50%; background: var(--sur-accent); box-shadow: var(--elevation-1); }
+.bascule-texte { display: flex; flex-direction: column; gap: 1px; font-size: var(--texte-m); cursor: pointer; }
+.bascule-texte small { font-size: var(--texte-s); color: var(--encre-3); }
+
+/* Choix segmenté */
+.segmente { display: inline-flex; gap: 2px; padding: 3px; border: 1px solid var(--filet); border-radius: 10px; background: var(--surface-creuse); }
+.segmente button { position: relative; height: 26px; padding: 0 12px; border: 0; border-radius: 7px; background: none; color: var(--encre-2); font-size: var(--texte-m); font-weight: var(--graisse-moyenne); white-space: nowrap; transition: color var(--duree-rapide) var(--courbe-entree); }
+.segmente button:hover, .segmente button.choisie { color: var(--encre); }
+.segmente.petit button { height: 22px; padding: 0 9px; font-size: var(--texte-s); }
+.segmente-pastille { position: absolute; inset: 0; border: 1px solid var(--filet); border-radius: 7px; background: var(--surface-3); box-shadow: var(--elevation-1), var(--reflet); }
+.segmente-texte { position: relative; display: inline-flex; align-items: center; gap: 6px; }
+.segmente em { font-style: normal; font-size: var(--texte-xs); font-weight: var(--graisse-forte); color: var(--encre-3); }
+
+/* Onglets */
+.onglets { display: flex; align-items: center; gap: var(--e-1); min-width: 0; }
+.onglets.forme-trait { border-bottom: 1px solid var(--filet); }
+.onglets-liste { display: flex; align-items: stretch; gap: 2px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.onglet { position: relative; display: flex; align-items: center; flex: none; }
+.onglet > button[role="tab"] { position: relative; display: inline-flex; align-items: center; height: 38px; padding: 0 var(--e-3); border: 0; border-radius: var(--rayon-3) var(--rayon-3) 0 0; background: none; color: var(--encre-2); font-size: var(--texte-m); font-weight: var(--graisse-moyenne); white-space: nowrap; transition: color var(--duree-rapide) var(--courbe-entree), background-color var(--duree-rapide) var(--courbe-entree); }
+.onglet > button[role="tab"]:hover { color: var(--encre); background: var(--survol); }
+.onglet.choisi > button[role="tab"] { color: var(--encre); }
+.onglet:has(.onglet-fermer) > button[role="tab"] { padding-right: 32px; }
+.onglets.forme-trait .onglet-indicateur { position: absolute; left: var(--e-2); right: var(--e-2); bottom: 0; height: 2px; border-radius: 2px; background: var(--accent); }
+.onglets.forme-pastille .onglets-liste { padding: 3px; border: 1px solid var(--filet); border-radius: 10px; background: var(--surface-creuse); }
+.onglets.forme-pastille .onglet > button[role="tab"] { height: 28px; border-radius: 7px; }
+.onglets.forme-pastille .onglet > button[role="tab"]:hover { background: none; }
+.onglets.forme-pastille .onglet-indicateur { position: absolute; inset: 0; border: 1px solid var(--filet); border-radius: 7px; background: var(--surface-3); box-shadow: var(--elevation-1), var(--reflet); }
+.onglet-texte { position: relative; display: inline-flex; align-items: center; gap: 7px; }
+.onglet-texte em { padding: 1px 6px; border-radius: var(--rayon-plein); background: var(--survol); font-style: normal; font-size: var(--texte-xs); font-weight: var(--graisse-forte); color: var(--encre-2); }
+.onglet.choisi .onglet-texte em { background: var(--accent-fond); color: var(--accent); }
+.onglet-fermer { position: absolute; top: 50%; right: 6px; display: grid; place-items: center; width: 20px; height: 20px; margin-top: -10px; padding: 0; border: 0; border-radius: 5px; background: none; color: var(--encre-3); opacity: 0; transition: opacity var(--duree-rapide) var(--courbe-entree); }
+.onglet:hover .onglet-fermer, .onglet.choisi .onglet-fermer { opacity: 1; }
+.onglet-fermer:hover { background: var(--appui); color: var(--encre); }

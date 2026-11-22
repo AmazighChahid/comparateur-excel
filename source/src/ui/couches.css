@@ -1,0 +1,67 @@
+/* Couches : panneaux flottants (listes, menus, cartes), fenêtre modale, tiroir et poignée de redimensionnement. */
+.couche { z-index: var(--z-flottant); outline: none; }
+.couche:focus-visible { box-shadow: none; }
+
+/* Panneau flottant commun aux listes et aux menus */
+.liste-options, .menu { min-width: 200px; max-width: 360px; overflow-y: auto; padding: var(--e-1); border: 1px solid var(--filet); border-radius: 10px; background: var(--surface-3); box-shadow: var(--elevation-3), var(--reflet); }
+.liste-options { max-height: min(360px, var(--hauteur-disponible, 360px)); }
+/* Un menu prend la hauteur de son contenu ; plafonné seulement quand il dépasse la fenêtre (borner, Menu.tsx) */
+.menu { max-height: var(--hauteur-disponible, none); }
+.option, .menu-element { position: relative; display: flex; align-items: center; gap: 10px; width: 100%; min-height: var(--controle-moyen); padding: 6px 10px; border: 0; border-radius: var(--rayon-2); background: none; color: var(--encre); font-size: var(--texte-m); text-align: left; cursor: pointer; outline: none; user-select: none; }
+.option:focus-visible, .menu-element:focus-visible { box-shadow: none; }
+.option > :not(.option-pastille), .menu-element > :not(.menu-pastille) { position: relative; }
+.option-pastille, .menu-pastille { position: absolute; inset: 0; border-radius: var(--rayon-2); background: var(--appui); }
+.option > .icone, .menu-icone { color: var(--encre-2); }
+.option[aria-selected="true"] { font-weight: var(--graisse-forte); }
+.option[aria-selected="true"] > .icone:last-child { color: var(--accent); }
+.option[aria-disabled], .menu-element:disabled { opacity: .45; cursor: default; }
+.option-texte { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.option-texte > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.option-texte small { font-size: var(--texte-s); font-weight: var(--graisse-normale); color: var(--encre-3); }
+.liste-aucun { padding: 10px; font-size: var(--texte-m); color: var(--encre-3); }
+.menu-icone { display: grid; place-items: center; flex: none; width: 16px; }
+.menu-libelle { flex: 1; white-space: nowrap; }
+.menu-element .touches { margin-left: auto; padding-left: var(--e-4); }
+.menu-element > .icone:last-child { color: var(--encre-3); }
+.menu-element[data-ouvert] { background: var(--survol); }
+.menu-element.danger { color: var(--defavorable-encre); }
+.menu-element.danger .menu-icone { color: inherit; }
+.menu-separateur { height: 1px; margin: var(--e-1) 6px; background: var(--filet); }
+.menu-titre { padding: var(--e-2) 10px var(--e-1); font-size: var(--texte-xs); font-weight: var(--graisse-forte); letter-spacing: .06em; text-transform: uppercase; color: var(--encre-3); }
+
+/* Carte ouverte au clic (Carte) : défile dans la hauteur disponible ; un lot peut ajouter sa classe (largeur, marges) */
+.carte { max-width: calc(100vw - 32px); max-height: var(--hauteur-disponible, 70vh); overflow-y: auto; padding: var(--e-3) 14px; border: 1px solid var(--filet); border-radius: var(--rayon-4); background: var(--surface-3); box-shadow: var(--elevation-3), var(--reflet); font-size: var(--texte-m); }
+
+/* Carte flottante au survol */
+.bulle { min-width: 220px; max-width: 380px; padding: var(--e-3) 14px; border: 1px solid var(--filet); border-radius: var(--rayon-4); background: var(--surface-3); box-shadow: var(--elevation-3), var(--reflet); font-size: var(--texte-m); }
+
+/* Fenêtre modale */
+.voile { position: fixed; inset: 0; z-index: var(--z-voile); display: grid; place-items: start center; padding: 12vh var(--e-4) var(--e-4); overflow-y: auto; background: var(--voile); backdrop-filter: blur(4px); }
+.fenetre { position: relative; z-index: var(--z-fenetre); display: flex; flex-direction: column; max-width: calc(100vw - 32px); max-height: 76vh; overflow: hidden; border: 1px solid var(--filet); border-radius: 14px; background: var(--surface); box-shadow: var(--elevation-3), var(--reflet); }
+.fenetre:focus-visible { box-shadow: var(--elevation-3), var(--reflet); }
+.fenetre-entete { padding: var(--e-5) 56px 0 22px; }
+.fenetre-entete h2 { font-size: 17px; }
+.fenetre-entete p { margin-top: var(--e-1); font-size: var(--texte-m); color: var(--encre-2); }
+.fenetre-corps { display: flex; flex-direction: column; gap: var(--e-4); padding: var(--e-4) 22px var(--e-5); overflow-y: auto; }
+.fenetre-pied { display: flex; justify-content: flex-end; gap: var(--e-2); padding: var(--e-3) 22px; border-top: 1px solid var(--filet); background: var(--surface-creuse); }
+.fenetre-fermer { position: absolute; top: 14px; right: 14px; }
+
+/* Tiroir et poignée */
+.tiroir { position: relative; flex: none; display: flex; height: 100%; background: var(--surface); }
+.tiroir-cadre { flex: 1; display: flex; min-width: 0; height: 100%; overflow: hidden; }
+.tiroir.droite .tiroir-cadre { justify-content: flex-end; }
+.tiroir-contenu { flex: none; display: flex; flex-direction: column; height: 100%; }
+.tiroir-entete { display: flex; align-items: center; justify-content: space-between; gap: var(--e-2); height: 48px; padding: 0 var(--e-2) 0 var(--e-4); border-bottom: 1px solid var(--filet-doux); }
+.tiroir-entete h2 { font-size: var(--texte-m); color: var(--encre); letter-spacing: 0; }
+.tiroir-actions { display: flex; align-items: center; gap: 2px; }
+.tiroir-corps { flex: 1; overflow: auto; padding: var(--e-3); }
+.tiroir-rail { display: flex; flex-direction: column; align-items: center; gap: var(--e-1); width: 48px; padding: var(--e-2) 0; }
+.separateur { position: relative; z-index: 1; flex: none; width: 1px; align-self: stretch; background: var(--filet); cursor: col-resize; touch-action: none; outline: none; }
+.separateur::before { content: ""; position: absolute; inset: 0 -4px; }
+.separateur::after { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 1px; background: transparent; transition: background-color var(--duree-rapide) var(--courbe-entree), transform var(--duree-rapide) var(--courbe-entree); }
+.separateur:hover::after, .separateur:focus-visible::after, .separateur.glisse::after { background: var(--accent); transform: scaleX(3); }
+.separateur:focus-visible { box-shadow: none; }
+.tiroir > .separateur { position: absolute; top: 0; bottom: 0; right: 0; }
+.tiroir.droite > .separateur { right: auto; left: 0; }
+.tiroir.replie { border-right: 1px solid var(--filet); }
+.tiroir.droite.replie { border-right: 0; border-left: 1px solid var(--filet); }

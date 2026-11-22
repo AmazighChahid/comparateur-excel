@@ -1,0 +1,30 @@
+/* Palette de commandes (préfixe cm-, jetons seulement) : couche au centre haut, saisie, résultats virtualisés, pied d'aide. */
+.cm-voile { position: fixed; inset: 0; z-index: var(--z-voile); display: grid; place-items: start center; padding: 11vh var(--e-4) var(--e-4); background: var(--voile); backdrop-filter: blur(3px); }
+.cm-palette { display: flex; flex-direction: column; width: min(680px, calc(100vw - 32px)); max-height: 72vh; overflow: hidden; border: 1px solid var(--filet); border-radius: 16px; background: var(--surface); box-shadow: var(--elevation-3), var(--reflet); outline: none; }
+
+.cm-saisie { display: flex; align-items: center; gap: var(--e-3); height: 56px; padding: 0 var(--e-4) 0 var(--e-5); border-bottom: 1px solid var(--filet-doux); color: var(--encre-3); }
+.cm-saisie input { flex: 1; min-width: 0; height: 100%; border: 0; outline: none; background: transparent; font: var(--graisse-normale) var(--texte-l) var(--police); color: var(--encre); }
+.cm-saisie input:focus-visible { box-shadow: none; }
+.cm-saisie input::placeholder { color: var(--encre-3); }
+
+.cm-zone { position: relative; max-height: min(440px, 52vh); overflow-y: auto; overscroll-behavior: contain; }
+.cm-piste { position: relative; width: 100%; }
+.cm-titre, .cm-commande { position: absolute; top: 0; left: 0; right: 0; }
+.cm-titre { display: flex; align-items: flex-end; justify-content: space-between; height: 30px; padding: 0 var(--e-5) 6px; font-size: var(--texte-xs); font-weight: var(--graisse-forte); letter-spacing: .05em; text-transform: uppercase; color: var(--encre-3); }
+.cm-titre span { letter-spacing: 0; text-transform: none; font-weight: var(--graisse-normale); }
+.cm-commande { display: flex; align-items: center; gap: var(--e-3); height: 40px; margin: 2px var(--e-2); padding: 0 var(--e-3); border-radius: var(--rayon-3); cursor: pointer; color: var(--encre-2); }
+.cm-commande > :not(.cm-pastille) { position: relative; }
+.cm-commande.active { color: var(--encre); }
+.cm-pastille { position: absolute; inset: 0; border-radius: var(--rayon-3); background: var(--accent-fond); box-shadow: inset 2px 0 0 var(--accent); }
+.cm-icone { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: var(--rayon-2); background: var(--surface-2); color: var(--encre-3); }
+.cm-commande.active .cm-icone { color: var(--accent); }
+.cm-icone.ton-favorable { color: var(--favorable); } .cm-icone.ton-defavorable { color: var(--defavorable); } .cm-icone.ton-neutre { color: var(--neutre); }
+.cm-libelle { flex: none; max-width: 60%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--texte-base); }
+.cm-libelle mark { border-radius: 2px; background: var(--selection-texte); color: inherit; }
+.cm-detail { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--texte-s); color: var(--encre-3); }
+.cm-commande .touches { margin-left: auto; }
+.cm-vide { display: grid; place-items: center; min-height: 220px; padding: var(--e-6); }
+
+.cm-pied { display: flex; align-items: center; justify-content: space-between; gap: var(--e-4); height: 40px; padding: 0 var(--e-5); border-top: 1px solid var(--filet-doux); background: var(--surface-creuse); font-size: var(--texte-s); color: var(--encre-3); }
+.cm-aides { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+.cm-compte { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

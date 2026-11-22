@@ -1,0 +1,36 @@
+{
+  "name": "comparateur-excel",
+  "private": true,
+  "version": "2.0.0",
+  "license": "Apache-2.0",
+  "author": "Jonathan Benabdallah",
+  "type": "module",
+  "scripts": {
+    "check": "tsc --noEmit",
+    "build": "vite build",
+    "build:banc": "vite build --config vite.banc.config.ts",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@floating-ui/react": "^0.27.20",
+    "@tanstack/react-virtual": "^3.14.26",
+    "exceljs": "^4.4.0",
+    "fflate": "^0.8.3",
+    "html-to-image": "^1.11.13",
+    "motion": "^14.14.0",
+    "numfmt": "^4.1.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-rnd": "^10.5.3"
+  },
+  "devDependencies": {
+    "@types/node": "^26.0.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.8",
+    "vite-plugin-singlefile": "^2.3.4",
+    "vitest": "^5.1.1"
+  }
+}

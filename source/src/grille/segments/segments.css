@@ -1,0 +1,24 @@
+/* Bandeau des segments au-dessus du tableau : segments en cartes, tuiles des valeurs, ligne du bandeau replié. Jetons de theme.css seulement ; préfixe sg-. */
+.sg-bandeau { flex: none; overflow: hidden; border-bottom: 1px solid var(--filet-doux); background: var(--surface-creuse); }
+.sg-ouvert { display: flex; align-items: flex-start; overflow: hidden; }
+.sg-ouvert > button { flex: none; margin: var(--e-2) var(--e-2) 0 0; }
+.sg-rail { flex: 1; min-width: 0; display: flex; align-items: flex-start; gap: var(--e-3); padding: var(--e-3) var(--e-4); overflow-x: auto; }
+.sg-segment { flex: 0 0 236px; display: flex; flex-direction: column; gap: var(--e-2); padding: var(--e-2) var(--e-3) var(--e-3); border: 1px solid var(--filet); border-radius: var(--rayon-4); background: var(--surface-2); box-shadow: var(--elevation-1), var(--reflet); }
+.sg-tete { display: flex; align-items: center; gap: 2px; }
+.sg-titre { flex: 1; min-width: 0; overflow: hidden; color: var(--titre); font-weight: var(--graisse-forte); font-size: var(--texte-m); text-overflow: ellipsis; white-space: nowrap; }
+.sg-tuiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; max-height: 128px; overflow-y: auto; padding-right: 2px; }
+.sg-tuile { display: flex; align-items: center; gap: 6px; height: 28px; padding: 0 8px; border: 1px solid var(--filet); border-radius: var(--rayon-2); background: var(--surface-3); color: var(--encre-2); font-size: var(--texte-s); text-align: left; transition: background-color var(--duree-rapide) var(--courbe-entree), border-color var(--duree-rapide) var(--courbe-entree), color var(--duree-rapide) var(--courbe-entree), opacity var(--duree-rapide) var(--courbe-entree); }
+.sg-tuile:hover { border-color: var(--filet-fort); background: var(--survol); }
+.sg-tuile.retenue { border-color: var(--accent-trait); background: var(--accent-fond); color: var(--titre); }
+.sg-tuile.partielle { border-color: var(--accent-trait); border-style: dashed; color: var(--encre); }
+.sg-tuile.sans { opacity: .45; }
+.sg-tuile:focus-visible { outline: none; box-shadow: var(--anneau); }
+.sg-tuile-texte { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sg-tuile-nombre { color: var(--encre-3); font-size: var(--texte-xs); }
+.sg-ligne { display: flex; align-items: center; gap: var(--e-2); width: 100%; min-height: 34px; padding: 0 var(--e-4); overflow: hidden; border: 0; background: none; color: var(--encre-2); font-size: var(--texte-s); text-align: left; white-space: nowrap; }
+.sg-ligne:hover { background: var(--survol); color: var(--encre); }
+.sg-ligne:focus-visible { outline: 2px solid var(--accent-trait); outline-offset: -2px; }
+.sg-ligne b { color: var(--titre); font-weight: var(--graisse-forte); }
+.sg-ligne-segment { overflow: hidden; text-overflow: ellipsis; }
+.sg-ligne-separateur { color: var(--encre-3); }
+.sg-ligne > svg:last-child { margin-left: auto; flex: none; color: var(--encre-3); }

@@ -1,0 +1,196 @@
+/* Page de synthèse : canevas plein écran tramé, cadres et poignées, guides, widgets ; outils et pied posés dans la barre et le pied de la revue ; cartes « Ajouter » et de réglages ; lecture seule. Jetons de theme.css seulement ; --zoom (posé sur la page) garde aux traits leur épaisseur à l'écran. */
+.sy { position: absolute; inset: 0; display: flex; flex-direction: column; background: var(--fond); }
+.sy-sans-page { display: grid; place-items: center; }
+
+/* Onglets des pages */
+/* Pied : onglets des pages à gauche, zoom à droite (rangée de 30 px de la revue) */
+.sy-pied { display: flex; align-items: center; justify-content: space-between; gap: var(--e-3); width: 100%; height: 100%; min-width: 0; }
+.sy-pages { display: flex; align-items: center; gap: var(--e-1); min-width: 0; }
+.sy-pages-liste { display: flex; align-items: center; gap: 2px; min-width: 0; overflow-x: auto; }
+.sy-page-onglet { position: relative; flex: none; border-radius: var(--rayon-3); }
+.sy-page-onglet.souleve { z-index: 2; background: var(--surface-3); box-shadow: var(--elevation-2); cursor: grabbing; }
+.sy-page-onglet > button { position: relative; height: 24px; padding: 0 var(--e-3); border: 0; border-radius: var(--rayon-3); background: none; color: var(--encre-2); font-size: var(--texte-m); font-weight: var(--graisse-moyenne); white-space: nowrap; transition: color var(--duree-rapide) var(--courbe-entree), background var(--duree-rapide) var(--courbe-entree); }
+.sy-page-onglet > button:hover { background: var(--survol); color: var(--encre); }
+.sy-page-onglet.choisi > button { color: var(--titre); }
+.sy-page-indicateur { position: absolute; inset: 0; border-radius: var(--rayon-3); background: var(--accent-fond); box-shadow: inset 0 0 0 1px var(--accent-trait); }
+.sy-page-texte { position: relative; display: inline-flex; align-items: center; gap: var(--e-2); }
+.sy-page-texte em { min-width: 18px; padding: 0 6px; border-radius: var(--rayon-plein); background: var(--survol); color: var(--encre-3); font-size: var(--texte-xs); font-style: normal; text-align: center; }
+.sy-page-nom { width: 160px; height: 24px; padding: 0 var(--e-2); border: 1px solid var(--accent); border-radius: var(--rayon-3); background: var(--champ-fond); outline: none; box-shadow: var(--anneau-champ); font-size: var(--texte-m); }
+
+
+/* Outils posés dans la barre de la revue */
+.sy-outils { display: flex; align-items: center; gap: var(--e-1); }
+.sy-outils-groupe { display: inline-flex; align-items: center; gap: 2px; }
+.sy-outil { display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: var(--rayon-2); background: none; color: var(--encre-2); transition: background var(--duree-rapide) var(--courbe-entree), color var(--duree-rapide) var(--courbe-entree); }
+.sy-outil:hover:not(:disabled) { background: var(--survol); color: var(--encre); }
+.sy-outil:disabled { color: var(--encre-desactivee); cursor: default; }
+.sy-outils-filet { width: 1px; height: 18px; margin: 0 var(--e-2); background: var(--filet); }
+.sy-zoom-groupe { display: flex; align-items: center; gap: 2px; flex: none; }
+.sy-zoom { min-width: 56px; height: 24px; padding: 0 var(--e-2); border: 0; border-radius: var(--rayon-2); background: none; color: var(--encre-2); font-size: var(--texte-s); }
+.sy-zoom:hover { background: var(--survol); color: var(--encre); }
+
+/* Canevas */
+.sy-scene { position: relative; flex: 1; display: flex; min-height: 0; padding: var(--e-8); overflow: auto; background: var(--fond); outline: none; }
+/* La scène reçoit le focus pour le clavier du canevas ; l'anneau va au widget, pas à elle. */
+.sy-scene:focus-visible { box-shadow: none; }
+.sy-feuille { position: relative; flex: none; margin: auto; border-radius: var(--rayon-2); box-shadow: var(--elevation-2); }
+.sy-page { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; transform-origin: 0 0; overflow: hidden; border-radius: calc(var(--rayon-2) / var(--zoom, 1)); background-color: var(--surface); background-image: radial-gradient(circle, var(--filet-fort) 1px, transparent 1.3px); background-size: 16px 16px; background-position: 8px 8px; }
+.sy-page.lecture { background-image: none; border-radius: 0; }
+
+.sy-cadre { touch-action: none; }
+.sy-cadre::after { content: ""; position: absolute; inset: calc(-1px / var(--zoom)); border: calc(1px / var(--zoom)) solid transparent; border-radius: calc(var(--rayon-4) + 1px); pointer-events: none; transition: border-color var(--duree-rapide) var(--courbe-entree); }
+.sy-cadre:hover::after { border-color: var(--accent-trait); }
+.sy-cadre.choisi::after { border: calc(2px / var(--zoom)) solid var(--accent); inset: calc(-2px / var(--zoom)); }
+.sy-cadre.souleve::after, .sy-cadre.edition::after { border-color: transparent; }
+.sy-naissance { width: 100%; height: 100%; }
+.sy-carte { width: 100%; height: 100%; border-radius: var(--rayon-4); outline: none; }
+.sy-carte:focus-visible { box-shadow: 0 0 0 calc(3px / var(--zoom)) var(--accent-trait); }
+.sy-cadre.souleve .sy-carte { box-shadow: var(--elevation-3); cursor: grabbing; }
+.sy-cadre.edition { cursor: text; }
+
+/* Poignées : gardent leur taille à l'écran quel que soit le zoom */
+/* Le bouton dessiné ne prend pas le pointeur : la zone de prise de son bord décide (sur un trait fin, le bouton du haut couvrirait celui du bas). */
+.sy-poignee { pointer-events: none; position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: calc(9px / var(--zoom)); height: calc(9px / var(--zoom)); border: calc(1.5px / var(--zoom)) solid var(--accent); border-radius: calc(2px / var(--zoom)); background: var(--surface); box-shadow: var(--elevation-1); }
+.sy-poignee.top, .sy-poignee.bottom { width: calc(18px / var(--zoom)); height: calc(6px / var(--zoom)); border-radius: var(--rayon-plein); }
+.sy-poignee.left, .sy-poignee.right { width: calc(6px / var(--zoom)); height: calc(18px / var(--zoom)); border-radius: var(--rayon-plein); }
+
+.sy-guide { position: absolute; z-index: 2000; background: var(--signal); pointer-events: none; }
+.sy-guide.x { width: calc(1px / var(--zoom)); translate: calc(-0.5px / var(--zoom)) 0; }
+.sy-guide.y { height: calc(1px / var(--zoom)); translate: 0 calc(-0.5px / var(--zoom)); }
+.sy-lasso { position: absolute; z-index: 2000; border: calc(1px / var(--zoom)) solid var(--accent); border-radius: calc(2px / var(--zoom)); background: var(--accent-fond); pointer-events: none; }
+.sy-emplacement { position: absolute; z-index: 1999; border: calc(1.5px / var(--zoom)) dashed var(--accent); border-radius: var(--rayon-4); background: var(--accent-fond); pointer-events: none; transition: left var(--duree-instant) var(--courbe-entree), top var(--duree-instant) var(--courbe-entree); }
+.sy-mesure { position: absolute; z-index: 2001; margin-top: calc(8px / var(--zoom)); padding: calc(2px / var(--zoom)) calc(7px / var(--zoom)); border-radius: var(--rayon-plein); background: var(--infobulle-fond); color: var(--infobulle-encre); font-size: calc(11px / var(--zoom)); white-space: nowrap; pointer-events: none; }
+
+/* Page vide */
+.sy-vide { position: absolute; inset: 0; z-index: 3; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--e-4); pointer-events: none; }
+.sy-vide .vide { padding: 0; }
+.sy-compositions { display: flex; gap: var(--e-3); pointer-events: auto; }
+.sy-composition { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; width: 188px; padding: var(--e-3); border: 1px solid var(--filet); border-radius: var(--rayon-4); background: var(--surface); color: var(--encre); text-align: left; box-shadow: var(--elevation-1); transition: transform var(--duree-rapide) var(--courbe-entree), border-color var(--duree-rapide) var(--courbe-entree), box-shadow var(--duree-rapide) var(--courbe-entree); }
+.sy-composition:hover { transform: translateY(-2px); border-color: var(--accent-trait); box-shadow: var(--elevation-2); }
+.sy-composition:active { transform: scale(.97); }
+.sy-composition strong { font-size: var(--texte-m); }
+.sy-composition small { color: var(--encre-3); font-size: var(--texte-s); line-height: var(--interligne-serre); }
+.sy-composition-apercu { display: flex; gap: var(--e-1); margin-bottom: var(--e-2); }
+.sy-composition-apercu .sy-apercu { width: 72px; height: 46px; padding: 4px; border-radius: var(--rayon-2); background: var(--surface-creuse); }
+
+/* Carte « Ajouter » : la palette */
+.sy-carte-ajout { width: 272px; padding: var(--e-3); border: 1px solid var(--filet); border-radius: var(--rayon-4); background: var(--surface-3); box-shadow: var(--elevation-3); }
+.sy-palette { display: grid; grid-template-columns: 1fr 1fr; gap: var(--e-2); }
+.sy-tuile { display: flex; flex-direction: column; align-items: stretch; gap: 6px; padding: var(--e-2); border: 1px solid var(--filet); border-radius: var(--rayon-3); background: var(--surface-2); color: var(--encre-2); font-size: var(--texte-s); font-weight: var(--graisse-moyenne); text-align: left; cursor: grab; touch-action: none; user-select: none; transition: border-color var(--duree-rapide) var(--courbe-entree), color var(--duree-rapide) var(--courbe-entree), box-shadow var(--duree-rapide) var(--courbe-entree); }
+.sy-tuile:hover { border-color: var(--accent-trait); color: var(--encre); box-shadow: var(--elevation-1); }
+.sy-tuile:active { cursor: grabbing; }
+.sy-tuile .sy-apercu { width: 100%; height: 46px; padding: 4px; border-radius: var(--rayon-2); background: var(--surface-creuse); }
+.sy-palette-aide { grid-column: 1 / -1; margin-top: var(--e-2); color: var(--encre-3); font-size: var(--texte-s); line-height: var(--interligne-serre); }
+.sy-fantome { position: fixed; left: 0; top: 0; z-index: var(--z-flottant); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--e-2); overflow: hidden; border: 1.5px solid var(--accent); border-radius: var(--rayon-4); background: var(--surface-3); color: var(--encre); font-size: var(--texte-s); font-weight: var(--graisse-forte); box-shadow: var(--elevation-3); pointer-events: none; }
+.sy-fantome .sy-apercu { width: 60%; max-width: 160px; max-height: 60%; }
+
+/* Aperçus dessinés */
+.sy-apercu { display: block; overflow: visible; }
+.ap-plein { fill: var(--g-serie-1); }
+.ap-serie2 { fill: var(--g-serie-3); }
+.ap-favorable { fill: var(--favorable); }
+.ap-defavorable { fill: var(--defavorable); }
+.ap-marque { fill: var(--signal); }
+.ap-doux { fill: var(--filet-fort); }
+.ap-trait { fill: none; stroke: var(--g-serie-1); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ap-aire { fill: var(--g-serie-1); fill-opacity: .16; stroke: none; }
+.ap-piste { fill: none; stroke: var(--filet-fort); stroke-width: 4; }
+.ap-arc { fill: none; stroke: var(--favorable); stroke-width: 4; stroke-linecap: round; }
+.ap-contour { fill: none; stroke: var(--accent); stroke-width: 2; }
+
+/* Widgets */
+.sy-w { --g-fond: var(--surface-2); display: flex; flex-direction: column; width: 100%; height: 100%; padding: var(--e-3) 14px; overflow: hidden; border: 1px solid var(--filet); border-radius: var(--rayon-4); background: var(--surface-2); box-shadow: var(--elevation-1); }
+.sy-w-tete { flex: none; min-width: 0; }
+.sy-w-tete h3 { overflow: hidden; color: var(--titre); font-size: var(--texte-m); text-overflow: ellipsis; white-space: nowrap; letter-spacing: 0; }
+.sy-w-tete p { overflow: hidden; color: var(--encre-3); font-size: var(--texte-xs); text-overflow: ellipsis; white-space: nowrap; }
+.sy-w-corps { position: relative; flex: 1; min-height: 0; margin-top: var(--e-2); }
+.sy-graphique { width: 100%; height: 100%; }
+.sy-rien { color: var(--encre-3); font-size: var(--texte-m); }
+.sy-absent { justify-content: center; border-style: dashed; border-color: var(--avertissement); background: var(--avertissement-fond); }
+.sy-absent-corps { display: flex; flex-direction: column; align-items: center; gap: var(--e-1); color: var(--avertissement-encre); text-align: center; }
+.sy-absent-corps strong { color: var(--encre); font-size: var(--texte-m); }
+.sy-absent-corps p { max-width: 320px; color: var(--encre-2); font-size: var(--texte-s); }
+.sy-absent-corps .bouton { margin-top: var(--e-2); }
+
+/* Indicateur : le nombre suit la place (hauteur et largeur du widget) ; la valeur de référence passe à la ligne après les deux-points, jamais au milieu d'un nombre ; la courbe miniature cède la place sur un widget étroit. */
+.sy-ind { display: flex; flex-direction: column; gap: 4px; height: 100%; min-width: 0; container-type: size; }
+.sy-ind-haut { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--e-2); min-width: 0; }
+.sy-ind-valeur { min-width: 0; color: var(--titre); font-family: var(--police-titre); font-size: clamp(16px, min(30cqh, 11cqw), 44px); font-weight: var(--graisse-forte); line-height: 1; letter-spacing: -.02em; white-space: nowrap; }
+.sy-ind-etincelle { flex: none; width: 72px; height: 28px; }
+.sy-ind-etincelle .g-etincelle { width: 100%; height: 100%; }
+@container (max-width: 230px) { .sy-ind-etincelle { display: none; } .sy-ind-valeur { font-size: clamp(16px, min(30cqh, 14cqw), 44px); } }
+.sy-ind-ecart { display: flex; flex-wrap: wrap; align-items: center; gap: 4px var(--e-2); }
+.sy-ind-relatif { font-size: var(--texte-s); font-weight: var(--graisse-forte); }
+.sy-ind-relatif.favorable { color: var(--favorable-encre); } .sy-ind-relatif.defavorable { color: var(--defavorable-encre); } .sy-ind-relatif.neutre { color: var(--neutre-encre); }
+.sy-ind-face { color: var(--encre-3); font-size: var(--texte-xs); line-height: var(--interligne-serre); overflow-wrap: normal; }
+.sy-nombre { white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--encre-2); }
+/* Widget qui vient d'être posé : squelette le temps d'une image, ses données se calculent ensuite. */
+.sy-attente { gap: var(--e-3); }
+
+.sy-jauge-corps { display: flex; align-items: center; justify-content: center; gap: var(--e-5); height: 100%; }
+.sy-jauge-centre { display: flex; flex-direction: column; align-items: center; line-height: 1.1; }
+.sy-jauge-centre b { color: var(--titre); font-size: var(--texte-xl); }
+.sy-jauge-centre small { color: var(--encre-3); font-size: var(--texte-xs); font-weight: var(--graisse-normale); }
+.sy-jauge-legende { display: flex; flex-direction: column; gap: 6px; font-size: var(--texte-s); color: var(--encre-2); }
+.sy-jauge-legende li { display: flex; align-items: center; gap: 6px; }
+.sy-statut { display: inline-flex; }
+.sy-statut.avertissement { color: var(--avertissement-encre); } .sy-statut.info { color: var(--info-encre); } .sy-statut.favorable { color: var(--favorable-encre); }
+.sy-jauge-legende b { margin-left: auto; padding-left: var(--e-3); color: var(--encre); }
+
+.sy-principaux { display: flex; flex-direction: column; gap: 2px; height: 100%; overflow-y: auto; margin: 0 -6px; }
+.sy-principal { display: flex; flex-direction: column; gap: 2px; width: 100%; padding: 6px; border: 0; border-radius: var(--rayon-2); background: none; color: var(--encre); text-align: left; transition: background var(--duree-rapide) var(--courbe-entree); }
+.sy-principal:hover { background: var(--survol); }
+.sy-principal-tete { display: flex; align-items: baseline; gap: var(--e-2); min-width: 0; font-size: var(--texte-m); }
+.sy-principal-tete strong { flex: none; font-weight: var(--graisse-forte); }
+.sy-principal-tete em { flex: 1; min-width: 0; overflow: hidden; color: var(--encre-3); font-size: var(--texte-s); font-style: normal; text-overflow: ellipsis; white-space: nowrap; }
+.sy-principal-tete .tendance { flex: none; font-size: var(--texte-s); }
+.sy-principal-valeurs { display: flex; align-items: center; gap: 4px; color: var(--encre-2); font-size: var(--texte-s); font-variant-numeric: tabular-nums; }
+.sy-principal-commentaire { display: flex; align-items: center; gap: 4px; overflow: hidden; color: var(--encre-3); font-size: var(--texte-xs); font-style: italic; text-overflow: ellipsis; white-space: nowrap; }
+
+.sy-extrait-cadre { height: 100%; overflow: auto; }
+.sy-extrait table { width: 100%; border-collapse: collapse; font-size: var(--texte-s); font-variant-numeric: tabular-nums; }
+.sy-extrait th { position: sticky; top: 0; z-index: 1; max-width: 160px; padding: 4px 8px; overflow: hidden; border-bottom: 1px solid var(--filet-fort); background: var(--surface-2); color: var(--encre-2); font-weight: var(--graisse-forte); text-align: left; text-overflow: ellipsis; white-space: nowrap; }
+.sy-extrait td { max-width: 200px; padding: 4px 8px; overflow: hidden; border-bottom: 1px solid var(--filet-doux); text-overflow: ellipsis; white-space: nowrap; }
+.sy-extrait td.ecart { background: var(--cellule-modifiee-fond); box-shadow: inset 2px 0 var(--neutre); }
+.sy-extrait td.ecart.favorable { box-shadow: inset 2px 0 var(--favorable); } .sy-extrait td.ecart.defavorable { box-shadow: inset 2px 0 var(--defavorable); }
+.sy-extrait tr.ajoutee td { background: var(--ligne-ajoutee-fond); }
+.sy-extrait tr.ajoutee td:first-child { box-shadow: inset 3px 0 var(--ligne-ajoutee-trait); }
+.sy-extrait tr.supprimee td { background: var(--ligne-supprimee-fond); color: var(--ligne-supprimee-encre); text-decoration: line-through; }
+
+.sy-texte { display: block; width: 100%; height: 100%; padding: 2px 4px; overflow: hidden; font-family: var(--police-titre); line-height: 1.25; white-space: pre-wrap; overflow-wrap: anywhere; }
+.sy-texte-vide { color: var(--encre-3); font-style: italic; }
+.sy-texte-saisie { resize: none; border: 0; border-radius: var(--rayon-2); background: var(--champ-fond); outline: calc(2px / var(--zoom)) solid var(--accent); }
+.sy-forme { width: 100%; height: 100%; }
+.sy-forme svg { display: block; overflow: visible; }
+.sy-image { display: block; width: 100%; height: 100%; border-radius: var(--rayon-3); }
+.sy-image-vide { align-items: center; justify-content: center; gap: var(--e-2); border-style: dashed; color: var(--encre-3); text-align: center; box-shadow: none; }
+.sy-image-vide p { font-size: var(--texte-s); }
+.sy-image-erreur { max-width: 280px; color: var(--defavorable-encre); }
+
+/* Carte de réglages d'un widget */
+.sy-carte-reglages-corps { display: flex; flex-direction: column; gap: var(--e-4); width: 312px; max-height: max(240px, var(--hauteur-disponible, 70vh)); padding: var(--e-3) var(--e-4) var(--e-4); overflow-y: auto; border: 1px solid var(--filet); border-radius: var(--rayon-4); background: var(--surface-3); box-shadow: var(--elevation-3); }
+.sy-reglages-tete { display: flex; align-items: center; gap: var(--e-2); color: var(--accent); }
+.sy-reglages-tete h2 { flex: 1; color: var(--titre); font-size: var(--texte-base); letter-spacing: 0; }
+.sy-reglages-widget { display: flex; flex-direction: column; gap: var(--e-5); }
+.sy-section { display: flex; flex-direction: column; gap: var(--e-3); }
+.sy-section h3 { color: var(--encre-3); font-size: var(--texte-xs); font-weight: var(--graisse-forte); text-transform: uppercase; letter-spacing: .06em; }
+.sy-section-corps { display: flex; flex-direction: column; gap: var(--e-3); }
+.sy-choix { display: flex; flex-direction: column; gap: 6px; }
+.sy-choix .segmente { align-self: flex-start; max-width: 100%; }
+.sy-aide { color: var(--encre-3); font-size: var(--texte-s); }
+.sy-position { display: grid; grid-template-columns: 1fr 1fr; gap: var(--e-3); }
+.sy-colonnes { display: flex; flex-direction: column; gap: 4px; max-height: 220px; margin: 0; padding: 0; overflow-y: auto; border: 0; }
+.sy-colonnes legend { margin-bottom: 4px; padding: 0; color: var(--encre-2); font-size: var(--texte-s); font-weight: var(--graisse-moyenne); }
+.sy-colonnes label { display: flex; align-items: center; gap: var(--e-2); font-size: var(--texte-m); }
+.sy-colonnes input { accent-color: var(--accent-plein); }
+.sy-nuancier { display: flex; flex-wrap: wrap; gap: var(--e-2); }
+.sy-nuancier button { width: 24px; height: 24px; padding: 0; border: 3px solid var(--surface); border-radius: var(--rayon-plein); background: currentColor; box-shadow: 0 0 0 1px var(--filet-fort); transition: box-shadow var(--duree-rapide) var(--courbe-entree), transform var(--duree-rapide) var(--courbe-entree); }
+.sy-nuancier button:hover { transform: scale(1.08); }
+.sy-nuancier button.choisie { box-shadow: 0 0 0 2px var(--accent); }
+
+/* Lecture seule */
+.sy.lecture .sy-lecture-scene { flex: 1; display: flex; min-height: 0; padding: var(--e-6); }
+.sy-lecture { width: 100%; height: 100%; display: grid; place-items: center; }
+.sy-lecture-feuille { position: relative; overflow: hidden; border-radius: var(--rayon-2); box-shadow: var(--elevation-2); }
+.sy-cadre-lecture { position: absolute; }
+.sy-lecture-vide { position: absolute; inset: 0; display: grid; place-items: center; }

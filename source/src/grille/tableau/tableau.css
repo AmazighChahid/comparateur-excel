@@ -1,0 +1,180 @@
+/* Tableau façon Excel : grille, volets figés, plan, repères, sélection, réticule, filtre, barre d'état. Couleurs par les jetons de theme.css ; la vue fidèle porte celles de la feuille d'Excel. */
+.te {
+  --te-feuille: var(--surface); --te-encre: var(--encre);
+  --te-repere-fond: var(--surface-2); --te-repere-encre: var(--encre-3); --te-repere-filet: var(--filet); --te-repere-survol: var(--surface-3); --te-repere-sel: var(--accent-fond);
+  --te-reticule: var(--survol); --te-sel: var(--selection); --te-sel-trait: var(--accent); --te-plan: var(--encre-3); --te-note: var(--defavorable);
+  --te-trouvee: var(--avertissement-fond); --te-courante: var(--avertissement);
+  display: flex; flex-direction: column; height: 100%; min-height: 0; background: var(--te-feuille); color: var(--encre);
+}
+/* Vue fidèle : la feuille d'Excel telle quelle, dans les deux habillages (blanc, sans quadrillage, en-têtes gris, sélection verte d'Excel). */
+.te[data-fidele] {
+  --te-feuille: #FFFFFF; --te-encre: #000000;
+  --te-repere-fond: #F5F5F5; --te-repere-encre: #444444; --te-repere-filet: #D4D4D4; --te-repere-survol: #E6E6E6; --te-repere-sel: #D3F0E0;
+  --te-reticule: rgba(0, 0, 0, .045); --te-sel: rgba(0, 0, 0, .09); --te-sel-trait: #107C41; --te-plan: #666666; --te-note: #E00000;
+  --te-trouvee: rgba(255, 192, 0, .28); --te-courante: #E3A600;
+}
+
+.te-cadre { flex: 1; min-height: 0; display: flex; }
+.te-defilement { flex: 1; min-width: 0; overflow: auto; position: relative; outline: none; user-select: none; overscroll-behavior: contain; }
+.te-defilement:focus-visible { box-shadow: inset 0 0 0 2px var(--accent-trait); }
+.te-contenu { position: relative; }
+.te-haut { position: sticky; top: 0; z-index: 6; background: var(--te-feuille); transition: box-shadow var(--duree-rapide) var(--courbe-entree); }
+.te-haut[data-ombre] { box-shadow: var(--elevation-2); }
+.te-rangee { position: relative; display: flex; }
+.te-corps { position: relative; }
+.te-l { position: absolute; top: 0; left: 0; display: flex; }
+.te-cale { flex: none; height: 100%; }
+.te-calque { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
+
+/* Cellule : fond, police et bordures viennent du classeur ; le texte reste au-dessus de la barre de données. */
+.te-c { position: relative; flex: none; display: flex; height: 100%; line-height: 1.15; cursor: cell; }
+.te-c::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.te-t { position: relative; min-width: 0; overflow: hidden; text-overflow: ellipsis; padding-bottom: 1px; }
+.te-deborde .te-t { flex: none; z-index: 1; text-overflow: clip; }
+.te-bords { position: absolute; top: -1px; left: -1px; right: 0; bottom: 0; pointer-events: none; }
+.te-figee { position: sticky; z-index: 3; }
+.te-figee.te-deborde { z-index: 4; }
+/* Haut figé : les cellules figées passent devant les boutons, poignées et décors des colonnes qui défilent dessous. */
+.te-entetes .te-figee, .te-lettres .te-figee { z-index: 5; }
+.te-fusion { align-self: flex-start; z-index: 2; }
+.te-c.te-cachee { overflow: hidden; padding-inline: 0; }
+.te-barre { position: absolute; left: 2px; top: 2px; bottom: 3px; border: 1px solid; pointer-events: none; }
+.te-barre.negative { left: auto; right: 2px; }
+.te-icone-mfc { position: relative; flex: none; display: inline-flex; padding-bottom: 2px; }
+.te-note { position: absolute; top: 0; right: 0; z-index: 2; width: 0; height: 0; border-top: 6px solid var(--te-note); border-left: 6px solid transparent; }
+/* Décor de l'appelant : calque de la taille de la cellule, il place ses marques lui-même. */
+.te-marqueur { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.te-pulsation { position: absolute; inset: -3px; z-index: 4; border: 2px solid var(--te-sel-trait); border-radius: var(--rayon-1); box-shadow: 0 0 0 4px var(--accent-fond); pointer-events: none; }
+.te[data-ombre-gauche] .te-derniere-figee { box-shadow: 6px 0 8px -4px var(--voile); }
+
+/* Sélection comme Excel : plage teintée bordée, cellule active encadrée sans teinte. */
+.te-sel::after { content: ""; position: absolute; inset: -1px 0 0 -1px; z-index: 2; background: var(--te-sel); border: 0 solid var(--te-sel-trait); pointer-events: none; }
+.te-sh::after { border-top-width: 2px; }
+.te-sb::after { border-bottom-width: 2px; }
+.te-sg::after { border-left-width: 2px; }
+.te-sd::after { border-right-width: 2px; }
+.te-active::after { content: ""; position: absolute; inset: -1px 0 0 -1px; z-index: 2; background: none; border: 2px solid var(--te-sel-trait); pointer-events: none; }
+.te-trouvee { box-shadow: inset 0 0 0 999px var(--te-trouvee); }
+.te-courante { box-shadow: inset 0 0 0 2px var(--te-courante), inset 0 0 0 999px var(--te-trouvee); }
+
+/* Repères d'Excel : lettres, numéros, coin ; marges du plan. */
+.te-coin { position: sticky; left: 0; z-index: 5; flex: none; display: flex; justify-content: flex-end; background: var(--te-feuille); }
+.te-lettres .te-coin { background: var(--te-repere-fond); border-bottom: 1px solid var(--te-repere-filet); }
+.te-num-texte, .te-num { display: flex; align-items: center; justify-content: center; background: var(--te-repere-fond); color: var(--te-repere-encre); border-right: 1px solid var(--te-repere-filet); border-bottom: 1px solid var(--te-repere-filet); font: calc(var(--texte-xs) * var(--te-zoom)) / 1 var(--police); font-variant-numeric: tabular-nums; }
+.te-num-texte { width: var(--te-numeros); }
+.te-num { position: sticky; z-index: 4; flex: none; height: 100%; cursor: e-resize; }
+/* Repère choisi : teinte posée sur le fond opaque des repères, sinon le texte qui défile dessous transparaît */
+.te-num-sel { background: linear-gradient(var(--te-repere-sel), var(--te-repere-sel)) var(--te-repere-fond); color: var(--te-sel-trait); }
+.te-num.te-num-nul { z-index: 5; overflow: visible; border: 0; background: none; }
+.te-marge, .te-plan-case { position: relative; flex: none; height: 100%; background: var(--te-feuille); }
+.te-marge { position: sticky; left: 0; z-index: 4; }
+.te-plan-case.te-figee { position: sticky; }
+.te-lettre { position: relative; flex: none; height: 100%; display: flex; align-items: center; justify-content: center; overflow: hidden; background: var(--te-repere-fond); color: var(--te-repere-encre); border-right: 1px solid var(--te-repere-filet); border-bottom: 1px solid var(--te-repere-filet); font: calc(var(--texte-xs) * var(--te-zoom)) / 1 var(--police); cursor: s-resize; }
+.te-lettre.te-figee { position: sticky; z-index: 3; overflow: visible; }
+.te-lettre-sel { background: linear-gradient(var(--te-repere-sel), var(--te-repere-sel)) var(--te-repere-fond); color: var(--te-sel-trait); }
+.te-tout { position: relative; flex: none; padding: 0; border: 0; border-right: 1px solid var(--te-repere-filet); background: none; cursor: cell; }
+.te-tout::after { content: ""; position: absolute; right: 3px; bottom: 3px; width: 9px; height: 9px; background: var(--te-repere-encre); opacity: .45; clip-path: polygon(100% 0, 100% 100%, 0 100%); transition: opacity var(--duree-rapide) var(--courbe-entree); }
+.te-tout:hover::after { opacity: .9; }
+.te-niveaux { position: absolute; inset: 0; }
+.te-plan-trait, .te-plan-bout { position: absolute; background: var(--te-plan); pointer-events: none; }
+.te-plan-trait.lignes, .te-plan-bout.colonnes { width: 1px; }
+.te-plan-trait.colonnes, .te-plan-bout.lignes { height: 1px; }
+.te-plan-bouton, .te-plan-niveau { position: absolute; z-index: 1; display: grid; place-items: center; width: calc(13px * var(--te-zoom)); height: calc(13px * var(--te-zoom)); padding: 0; transform: translate(-50%, -50%); border: 1px solid var(--te-plan); border-radius: 2px; background: var(--te-feuille); color: var(--te-repere-encre); font: 600 calc(var(--texte-xs) * var(--te-zoom)) / 1 var(--police); transition: background var(--duree-instant) var(--courbe-entree), color var(--duree-instant) var(--courbe-entree); }
+.te-plan-bouton.lignes, .te-plan-niveau.lignes { top: 50%; }
+.te-plan-bouton.colonnes, .te-plan-niveau.colonnes { left: 50%; }
+.te-plan-niveau { width: calc(14px * var(--te-zoom)); height: calc(14px * var(--te-zoom)); background: var(--te-repere-fond); }
+.te-plan-bouton:hover, .te-plan-niveau:hover { background: var(--te-sel-trait); border-color: var(--te-sel-trait); color: var(--sur-accent); }
+.te-plan-bouton:active, .te-plan-niveau:active { transform: translate(-50%, -50%) scale(.92); }
+
+/* En-tête : bouton de tri et de filtre, décor de l'appelant, poignée de largeur. */
+.te-entete-bouton { position: absolute; right: 3px; top: 50%; z-index: 4; display: inline-flex; align-items: center; gap: 1px; height: calc(16px * var(--te-zoom)); padding: 0 2px; transform: translateY(-50%); border: 1px solid var(--filet-fort); border-radius: var(--rayon-1); background: var(--surface-3); color: var(--encre-2); opacity: 0; transition: opacity var(--duree-rapide) var(--courbe-entree), background var(--duree-instant) var(--courbe-entree); }
+.te-entete:hover .te-entete-bouton, .te-entete-active .te-entete-bouton, .te[data-fidele] .te-entete-bouton { opacity: 1; }
+.te-entete-active .te-entete-bouton { border-color: var(--accent-trait); background: var(--accent-fond); color: var(--accent); }
+.te[data-fidele] .te-entete-bouton { border-color: #ABABAB; background: #FFFFFF; color: #444444; }
+.te[data-fidele] .te-entete-active .te-entete-bouton { border-color: #107C41; color: #107C41; }
+.te-entete-bouton:hover { background: var(--surface-2); }
+/* Décor de l'appelant au bord droit de l'en-tête ; le bouton de tri et de filtre passe devant au survol. */
+.te-decor-entete { position: absolute; right: 3px; top: 0; bottom: 0; z-index: 2; display: flex; align-items: center; }
+.te-poignee { position: absolute; top: 0; right: -4px; bottom: 0; z-index: 4; width: 7px; cursor: col-resize; }
+.te-poignee::after { content: ""; position: absolute; top: 2px; bottom: 2px; left: 3px; width: 1px; background: var(--accent); opacity: 0; transition: opacity var(--duree-rapide) var(--courbe-entree); }
+.te-poignee:hover::after { opacity: 1; }
+
+/* Repli, tri, filtre : les colonnes changent de largeur en glissant (les lignes, elles, glissent par Motion). */
+.te[data-anime]:not([data-large]) :is(.te-c, .te-lettre, .te-plan-case, .te-l, .te-rangee) { transition: width var(--duree-standard) var(--courbe-entree); }
+
+/* Fenêtre de tri et de filtre. */
+.te-filtre { width: 340px; display: flex; flex-direction: column; gap: var(--e-2); padding: var(--e-3); border: 1px solid var(--filet); border-radius: var(--rayon-4); background: var(--surface-3); box-shadow: var(--elevation-3); color: var(--encre); font: var(--texte-m) / var(--interligne) var(--police); }
+.te-filtre-titre { overflow: hidden; color: var(--titre); font-weight: var(--graisse-forte); text-overflow: ellipsis; white-space: nowrap; }
+.te-filtre-liste { position: relative; overflow: auto; border: 1px solid var(--filet); border-radius: var(--rayon-2); background: var(--surface-creuse); }
+.te-filtre-valeur { display: flex; align-items: center; gap: var(--e-2); height: 30px; padding: 0 var(--e-2); border-radius: var(--rayon-1); cursor: pointer; }
+.te-filtre-liste .te-filtre-valeur { position: absolute; top: 0; left: 0; right: 0; }
+.te-filtre-valeur:hover { background: var(--survol); }
+.te-filtre-valeur input { margin: 0; accent-color: var(--accent-plein); }
+.te-filtre-texte { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.te-filtre-texte.vide { color: var(--encre-3); font-style: italic; }
+.te-filtre-nombre { color: var(--encre-3); font-size: var(--texte-s); }
+.te-filtre-tout { border-bottom: 1px solid var(--filet-doux); border-radius: 0; }
+.te-filtre-rien { padding: var(--e-2); color: var(--encre-3); }
+.te-filtre-pied { display: flex; align-items: center; justify-content: space-between; gap: var(--e-2); padding-top: var(--e-2); border-top: 1px solid var(--filet-doux); color: var(--encre-3); font-size: var(--texte-s); }
+/* Filtre selon le type : type de la colonne, arbre des dates, grille des périodes, conditions, lien vers un segment. */
+.te-filtre-tete { display: flex; align-items: center; gap: var(--e-2); }
+.te-filtre-tete .te-filtre-titre { flex: 1; min-width: 0; }
+.te-filtre-type { padding: 1px 7px; border-radius: var(--rayon-plein); background: var(--survol); color: var(--encre-3); font-size: var(--texte-xs); font-weight: var(--graisse-forte); white-space: nowrap; }
+.te-filtre-corps { display: flex; flex-direction: column; gap: var(--e-2); }
+.te-filtre-arbre { max-height: 248px; overflow-y: auto; padding: 2px; border: 1px solid var(--filet); border-radius: var(--rayon-2); background: var(--surface-creuse); }
+.te-noeud { gap: 2px; }
+.te-noeud label { flex: 1; display: flex; align-items: center; gap: var(--e-2); min-width: 0; cursor: pointer; }
+.te-pli { display: grid; place-items: center; flex: 0 0 18px; height: 18px; padding: 0; border: 0; border-radius: var(--rayon-1); background: none; color: var(--encre-3); }
+button.te-pli:hover { background: var(--appui); color: var(--encre); }
+.te-filtre-section { margin-top: var(--e-1); color: var(--encre-3); font-size: var(--texte-xs); font-weight: var(--graisse-forte); letter-spacing: .04em; text-transform: uppercase; }
+.te-periodes { display: grid; grid-template-columns: 70px repeat(3, minmax(0, 1fr)); align-items: center; gap: 4px; }
+.te-periode-col { color: var(--encre-3); font-size: var(--texte-xs); text-align: center; }
+.te-periode-nom { color: var(--encre-2); font-size: var(--texte-s); }
+.te-ops { display: flex; flex-wrap: wrap; gap: 4px; }
+.te-puce { display: inline-flex; align-items: center; justify-content: center; min-height: 28px; padding: 3px 9px; border: 1px solid var(--filet); border-radius: var(--rayon-2); background: var(--surface-2); color: var(--encre-2); font-size: var(--texte-s); line-height: var(--interligne-serre); white-space: nowrap; transition: background-color var(--duree-rapide) var(--courbe-entree), border-color var(--duree-rapide) var(--courbe-entree), color var(--duree-rapide) var(--courbe-entree); }
+.te-periodes .te-puce { padding: 3px 4px; }
+.te-puce:hover { border-color: var(--filet-fort); background: var(--survol); color: var(--encre); }
+.te-puce.courante { color: var(--encre); font-weight: var(--graisse-moyenne); }
+.te-puce[aria-pressed="true"], .te-puce[aria-checked="true"] { border-color: var(--accent-trait); background: var(--accent-fond); color: var(--titre); }
+.te-puce:focus-visible { outline: none; box-shadow: var(--anneau); }
+.te-champs { display: flex; align-items: center; gap: var(--e-2); color: var(--encre-3); }
+.te-champs > * { flex: 1; min-width: 0; }
+.te-champs > span { flex: 0 0 auto; }
+.te-date { height: 32px; padding: 0 var(--e-2); border: 1px solid var(--filet); border-radius: var(--rayon-2); background: var(--champ-fond); color: var(--encre); font: inherit; color-scheme: inherit; }
+.te-date:focus { outline: none; border-color: var(--accent-trait); box-shadow: var(--anneau-champ); }
+.te-filtre-lien { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; padding: 0; border: 0; background: none; color: var(--accent); font-size: var(--texte-s); }
+.te-filtre-lien:hover { text-decoration: underline; }
+
+/* Barre d'état. */
+.te-etat { flex: none; display: flex; align-items: center; gap: var(--e-3); min-height: 34px; padding: 0 var(--e-2) 0 var(--e-4); border-top: 1px solid var(--filet); background: var(--surface); color: var(--encre-2); font: var(--texte-s) / 1 var(--police); }
+.te-etat-lignes { color: var(--encre-2); }
+.te-etat-pastille { display: inline-flex; align-items: center; gap: var(--e-1); padding: 0 0 0 var(--e-2); border-radius: var(--rayon-plein); background: var(--accent-fond); color: var(--accent); white-space: nowrap; }
+.te-etat-espace { flex: 1; }
+.te-etat-stats { display: inline-flex; gap: var(--e-5); color: var(--encre-3); white-space: nowrap; }
+.te-etat-stats .compteur { color: var(--encre); font-weight: var(--graisse-moyenne); }
+.te-etat-avertissement { display: inline-flex; align-items: center; gap: var(--e-1); height: var(--controle-petit); padding: 0 var(--e-2); border: 0; border-radius: var(--rayon-2); background: none; color: var(--avertissement-encre); }
+.te-etat-avertissement:hover { background: var(--survol); }
+.te-avertissements { display: grid; gap: var(--e-2); max-width: 380px; padding-left: var(--e-4); list-style: disc; font-size: var(--texte-s); }
+
+/* Vue lisible (par défaut) : table de données de l'outil. Une police, une taille ; en-tête aux couleurs de l'habillage sur deux lignes au plus ; familles de colonnes ; séparateurs de lignes légers, aucun trait vertical ; synthèses en gras teintées, libellé en retrait selon le niveau. */
+.te[data-vue="lisible"] .te-c > .te-bords { border: 0; border-bottom: 1px solid var(--grille-separateur); }
+.te[data-vue="lisible"] .te-entetes .te-c, .te[data-vue="lisible"] .te-bandeau .te-c { background: var(--grille-entete-fond); color: var(--encre-2); font-weight: var(--graisse-moyenne); font-size: calc(var(--texte-s) * var(--te-zoom)); }
+.te[data-vue="lisible"] .te-entetes .te-c { align-items: flex-end; padding-bottom: calc(4px * var(--te-zoom)); }
+.te[data-vue="lisible"] .te-entetes .te-c > .te-bords { border-bottom: 1px solid var(--filet-fort); }
+.te[data-vue="lisible"] .te-entetes .te-t { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; white-space: normal; line-height: 1.2; }
+.te[data-vue="lisible"] .te-bandeau .te-c { justify-content: center; color: var(--encre-3); text-transform: none; }
+.te[data-vue="lisible"] .te-bandeau .te-c:not(:empty) > .te-bords { border-bottom: 1px solid var(--grille-separateur); }
+.te[data-vue="lisible"] .te-l.te-synthese > .te-c { font-weight: var(--graisse-forte); background-image: linear-gradient(var(--grille-synthese-fond), var(--grille-synthese-fond)); }
+.te[data-vue="lisible"] .te-l[data-niveau="1"] > .te-c.te-libelle > .te-t { padding-left: calc(12px * var(--te-zoom)); }
+.te[data-vue="lisible"] .te-l[data-niveau="2"] > .te-c.te-libelle > .te-t { padding-left: calc(24px * var(--te-zoom)); }
+.te[data-vue="lisible"] .te-l[data-niveau="3"] > .te-c.te-libelle > .te-t { padding-left: calc(36px * var(--te-zoom)); }
+.te[data-vue="lisible"] .te-l:is([data-niveau="4"], [data-niveau="5"], [data-niveau="6"], [data-niveau="7"]) > .te-c.te-libelle > .te-t { padding-left: calc(48px * var(--te-zoom)); }
+.te[data-vue="lisible"] .te-barre { opacity: .55; }
+
+/* Texte entier d'une cellule tronquée, étendue sur place par-dessus ses voisines. */
+.te-entier { position: fixed; z-index: var(--z-flottant); box-sizing: border-box; max-height: 240px; overflow: auto; padding-block: 6px; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.35; border: 1px solid var(--accent-trait); border-radius: var(--rayon-1); box-shadow: var(--elevation-3); transform-origin: left top; }
+.te-entier:not([data-defile]) { pointer-events: none; }
+/* Sous-titre de la vue lisible (rangée du bandeau fusionnée sur toute la largeur) : au-dessus du tableau, collé à gauche. */
+.te-sous-titre { align-items: center; background: var(--te-feuille); }
+.te-sous-titre > span { position: sticky; left: 0; overflow: hidden; max-width: 100vw; padding-inline: calc(8px * var(--te-zoom)); color: var(--encre-3); font-size: calc(var(--texte-s) * var(--te-zoom)); text-overflow: ellipsis; white-space: nowrap; }
+.te-lettres-vides .te-lettre, .te-lettres-vides .te-coin { border: 0; background: var(--te-feuille); }

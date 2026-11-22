@@ -1,0 +1,72 @@
+/* Aide : feuille des raccourcis, panneau d'aide, préférences, à propos, visite guidée, astuces (préfixe ai-, jetons seulement). */
+
+/* Feuille des raccourcis */
+.ai-feuille { display: flex; flex-direction: column; gap: var(--e-4); min-height: 0; }
+.ai-feuille-groupes { display: flex; flex-direction: column; gap: var(--e-5); }
+.ai-groupe h3 { display: flex; align-items: center; gap: var(--e-2); margin-bottom: var(--e-2); font-size: var(--texte-s); font-weight: var(--graisse-forte); letter-spacing: .04em; text-transform: uppercase; color: var(--encre-3); }
+.ai-ici { padding: 1px var(--e-2); border-radius: var(--rayon-plein); background: var(--accent-fond); font-size: var(--texte-xs); letter-spacing: 0; text-transform: none; color: var(--accent); }
+.ai-groupe dl { display: grid; grid-template-columns: minmax(190px, auto) 1fr; margin: 0; }
+.ai-ligne { display: contents; }
+.ai-ligne dt, .ai-ligne dd { padding: 7px 0; border-bottom: 1px solid var(--filet-doux); }
+.ai-ligne dd { margin: 0; padding-left: var(--e-5); font-size: var(--texte-m); color: var(--encre-2); }
+.ai-touches { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.ai-touches > span { display: inline-flex; align-items: center; gap: 4px; }
+.ai-ou { font-size: var(--texte-xs); color: var(--encre-3); }
+
+/* Panneau d'aide : tiroir à droite, sans voile */
+.ai-panneau { position: fixed; top: var(--e-2); right: var(--e-2); bottom: var(--e-2); z-index: var(--z-fenetre); display: flex; flex-direction: column; width: min(440px, calc(100vw - 32px)); border: 1px solid var(--filet); border-radius: 14px; background: var(--surface); box-shadow: var(--elevation-3), var(--reflet); }
+.ai-panneau-entete { display: flex; align-items: center; gap: var(--e-2); height: 52px; padding: 0 var(--e-2) 0 var(--e-4); border-bottom: 1px solid var(--filet-doux); color: var(--accent); }
+.ai-panneau-entete h2 { flex: 1; font-size: var(--texte-l); color: var(--titre); }
+.ai-panneau-corps { flex: 1; display: flex; flex-direction: column; gap: var(--e-6); padding: var(--e-4) var(--e-5) var(--e-8); overflow-y: auto; outline: none; }
+.ai-panneau-corps:focus-visible { box-shadow: none; }
+.ai-panneau-corps h3 { margin-bottom: var(--e-3); font-size: var(--texte-base); color: var(--titre); }
+.ai-panneau-corps p { margin-bottom: var(--e-2); font-size: var(--texte-m); line-height: var(--interligne); color: var(--encre-2); }
+.ai-panneau-corps b { font-weight: var(--graisse-moyenne); color: var(--encre); }
+.ai-panneau-actions { display: flex; gap: var(--e-2); }
+.ai-gestes { display: flex; flex-direction: column; gap: var(--e-3); margin: 0; padding: 0; list-style: none; }
+.ai-gestes li { display: flex; gap: var(--e-3); padding: var(--e-3); border: 1px solid var(--filet-doux); border-radius: var(--rayon-3); background: var(--surface-2); }
+.ai-geste-rang { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--accent-fond); font-size: var(--texte-s); font-weight: var(--graisse-forte); color: var(--accent); }
+.ai-gestes h4 { display: flex; align-items: center; gap: var(--e-2); margin-bottom: var(--e-1); font-size: var(--texte-m); color: var(--encre); }
+.ai-gestes p { margin: 0; }
+
+/* Préférences */
+.ai-preferences { display: flex; flex-direction: column; gap: var(--e-5); }
+.ai-preferences section { display: flex; flex-direction: column; gap: var(--e-3); }
+.ai-preferences h3 { font-size: var(--texte-s); font-weight: var(--graisse-forte); letter-spacing: .04em; text-transform: uppercase; color: var(--encre-3); }
+.ai-pref-ligne { display: flex; align-items: center; justify-content: space-between; gap: var(--e-4); }
+.ai-pref-ligne > span { display: flex; flex-direction: column; gap: 2px; font-size: var(--texte-m); color: var(--encre); }
+.ai-pref-ligne small { font-size: var(--texte-s); color: var(--encre-3); }
+.ai-pref-boutons { display: flex; gap: var(--e-2); }
+.ai-pref-fin { padding-top: var(--e-4); border-top: 1px solid var(--filet-doux); align-items: flex-start; }
+
+/* À propos : mentions, licence dépliable, composants tiers, journal des versions */
+.ai-apropos { display: flex; flex-direction: column; gap: var(--e-5); font-size: var(--texte-m); line-height: var(--interligne); color: var(--encre); }
+.ai-apropos section { display: flex; flex-direction: column; align-items: flex-start; gap: var(--e-2); }
+.ai-apropos h3 { font-size: var(--texte-s); font-weight: var(--graisse-forte); letter-spacing: .04em; text-transform: uppercase; color: var(--encre-3); }
+.ai-licence { align-self: stretch; max-height: 240px; overflow: auto; padding: var(--e-3); border: 1px solid var(--filet); border-radius: var(--rayon-2); background: var(--surface-creuse); font-family: var(--police-fixe); font-size: var(--texte-xs); line-height: 1.5; color: var(--encre-2); white-space: pre-wrap; }
+.ai-briques { width: 100%; border-collapse: collapse; font-size: var(--texte-s); }
+.ai-briques th { padding: var(--e-1) var(--e-2); border-bottom: 1px solid var(--filet); text-align: left; font-weight: var(--graisse-moyenne); color: var(--encre-3); }
+.ai-briques td { padding: var(--e-1) var(--e-2); border-bottom: 1px solid var(--filet-doux); color: var(--encre-2); }
+.ai-journal { align-self: stretch; display: flex; flex-direction: column; gap: var(--e-3); }
+.ai-journal h4 { font-size: var(--texte-m); font-weight: var(--graisse-forte); color: var(--titre); }
+.ai-journal p, .ai-journal li { color: var(--encre-2); }
+.ai-journal ul { display: flex; flex-direction: column; gap: 4px; margin-top: 4px; padding-left: 18px; list-style: disc; }
+
+/* Visite guidée : voile percé par un clip-path à deux contours (règle pair-impair), anneau du halo par-dessus ; tout laisse passer les clics */
+.ai-visite { position: fixed; inset: 0; z-index: var(--z-voile); pointer-events: none; }
+.ai-voile { position: absolute; inset: 0; background: var(--voile); }
+.ai-halo { position: absolute; top: 0; left: 0; border-radius: 8px; box-shadow: 0 0 0 2px var(--accent), 0 0 0 6px var(--accent-fond); }
+.ai-visite-carte { position: absolute; top: 0; left: 0; z-index: 1; display: flex; flex-direction: column; gap: var(--e-3); width: 360px; padding: var(--e-4) var(--e-5); border: 1px solid var(--filet); border-top: 3px solid var(--signal); border-radius: 14px; background: var(--surface); box-shadow: var(--elevation-3), var(--reflet); pointer-events: auto; }
+.ai-visite-carte h2 { margin: var(--e-1) 0 var(--e-2); font-size: var(--texte-l); color: var(--titre); }
+.ai-visite-carte p { font-size: var(--texte-m); line-height: var(--interligne); color: var(--encre-2); }
+.ai-visite-touche { display: flex; align-items: center; gap: var(--e-2); margin-top: var(--e-2); }
+.ai-visite-rang { font-size: var(--texte-xs); font-weight: var(--graisse-forte); letter-spacing: .04em; text-transform: uppercase; color: var(--accent); }
+.ai-visite-carte footer { display: flex; align-items: center; gap: var(--e-2); }
+.ai-visite-points { flex: 1; display: flex; gap: 6px; }
+.ai-visite-points > span { position: relative; width: 8px; height: 8px; border-radius: 50%; background: var(--filet-fort); }
+.ai-visite-point { position: absolute; inset: -1px -5px; border-radius: var(--rayon-plein); background: var(--accent); }
+
+/* Astuce : bulle discrète, sans voile ni focus, qui laisse passer les clics ; au-dessus de la mini-carte qu'elle commente */
+.ai-astuce { position: fixed; top: 0; left: 0; z-index: var(--z-infobulle); display: flex; align-items: flex-start; gap: var(--e-2); width: 300px; padding: var(--e-3); border: 1px solid var(--accent-trait); border-radius: var(--rayon-4); background: var(--surface-3); box-shadow: var(--elevation-2); color: var(--accent); pointer-events: none; }
+.ai-astuce p { flex: 1; font-size: var(--texte-s); line-height: var(--interligne); color: var(--encre-2); }
+.ai-astuce b { display: block; margin-bottom: 2px; color: var(--encre); }
