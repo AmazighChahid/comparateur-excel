@@ -1,5 +1,9 @@
 # Comparateur Excel
 
+**[Télécharger l’application pour Windows](https://github.com/AmazighChahid/comparateur-excel/releases/latest/download/comparateur-excel-windows.zip)**
+
+Extraire le ZIP puis ouvrir le lanceur. Aucune compilation nécessaire.
+
 Préparer une revue de projet à partir de classeurs Excel : afficher un tableau structuré, le comparer à ses versions précédentes, justifier chaque écart, puis le présenter.
 
 L'outil tient dans une seule page HTML, sans installation ni serveur. Les classeurs sont lus dans le navigateur et rien ne quitte le poste.
